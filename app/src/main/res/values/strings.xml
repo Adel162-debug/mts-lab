@@ -1,3 +1,8 @@
-<resources>
+﻿<resources>
     <string name="app_name">Home Page Project</string>
+    <string name="history_start_date">Start: %1$s</string>
+    <plurals name="rental_duration_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
 </resources>

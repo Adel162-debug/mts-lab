@@ -1,4 +1,4 @@
-package com.example.homepageproject.adapter
+﻿package com.example.homepageproject.adapter
 
 import android.content.Context
 import android.content.Intent
@@ -12,6 +12,7 @@ import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.homepageproject.R
+import com.example.homepageproject.VehicleDetailActivity
 import com.example.homepageproject.model.Vehicle
 import java.text.NumberFormat
 import java.util.Locale
@@ -38,7 +39,7 @@ class VehicleAdapter (
         val v = vehicleList[position]
 
         holder.tvModelName.text = v.modelName
-        holder.tvBrandTrans.text = "${v.brand} • ${v.transmission}"
+        holder.tvBrandTrans.text = "${v.brand} â€¢ ${v.transmission}"
 
         // Format IDR
         val formatRupiah = NumberFormat.getCurrencyInstance(Locale("id", "ID"))
@@ -60,3 +61,4 @@ class VehicleAdapter (
 
     override fun getItemCount(): Int = vehicleList.size
 }
+
