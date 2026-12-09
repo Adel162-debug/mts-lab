@@ -14,13 +14,13 @@ import androidx.appcompat.widget.AppCompatButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.homepageproject.R
-import com.example.homepageproject.database.DatabaseHelper
+import com.example.homepageproject.KarflexDatabaseHelper
 import com.example.homepageproject.util.PasswordUtil
 import com.example.homepageproject.util.UiUtils
 
 class RegisterActivity : AppCompatActivity() {
 
-    private lateinit var db: DatabaseHelper
+    private lateinit var db: KarflexDatabaseHelper
     private lateinit var etUsername: EditText
     private lateinit var etPassword: EditText
     private lateinit var etPhone: EditText
@@ -41,7 +41,7 @@ class RegisterActivity : AppCompatActivity() {
             insets
         }
 
-        db = DatabaseHelper(this)
+        db = KarflexDatabaseHelper(this)
         etUsername = findViewById(R.id.etUsername)
         etPassword = findViewById(R.id.etPassword)
         etPhone = findViewById(R.id.etPhone)

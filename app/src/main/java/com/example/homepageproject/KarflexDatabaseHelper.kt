@@ -4,17 +4,10 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import com.example.homepageproject.model.User
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-
-data class DbUserRecord(
-    val userId: Int,
-    val fullName: String,
-    val username: String,
-    val email: String,
-    val phoneNumber: String
-)
 
 data class DbVehicleRecord(
     val vehicleId: Int,
@@ -41,33 +34,44 @@ data class DbRentalHistoryRecord(
 )
 
 class KarflexDatabaseHelper(context: Context) :
-    SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+    SQLiteOpenHelper(context.applicationContext, DB_NAME, null, DB_VERSION) {
 
     companion object {
-        const val DATABASE_NAME = "karflex.db"
-        const val DATABASE_VERSION = 1
+        const val DB_NAME = "karflex.db"
+        const val DB_VERSION = 1
 
         const val TABLE_USERS = "Users"
+        const val COL_USER_ID = "UserID"
+        const val COL_USERNAME = "Username"
+        const val COL_PASSWORD = "Password"
+        const val COL_PHONE = "PhoneNumber"
+
         const val TABLE_VEHICLE = "Vehicle"
         const val TABLE_RENTALS = "Rentals"
+    }
+
+    override fun onConfigure(db: SQLiteDatabase) {
+        super.onConfigure(db)
+        db.setForeignKeyConstraintsEnabled(true)
     }
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
             """
-            CREATE TABLE $TABLE_USERS (
-                UserID INTEGER PRIMARY KEY AUTOINCREMENT,
-                FullName TEXT NOT NULL,
-                Email TEXT NOT NULL UNIQUE,
-                Password TEXT NOT NULL,
+            CREATE TABLE IF NOT EXISTS $TABLE_USERS (
+                $COL_USER_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $COL_USERNAME TEXT NOT NULL UNIQUE COLLATE NOCASE,
+                $COL_PASSWORD TEXT NOT NULL,
+                $COL_PHONE TEXT NOT NULL,
+                FullName TEXT,
+                Email TEXT,
                 Phone TEXT
             )
             """.trimIndent()
         )
-
         db.execSQL(
             """
-            CREATE TABLE $TABLE_VEHICLE (
+            CREATE TABLE IF NOT EXISTS $TABLE_VEHICLE (
                 VehicleID INTEGER PRIMARY KEY AUTOINCREMENT,
                 ModelName TEXT NOT NULL,
                 Type TEXT NOT NULL,
@@ -79,23 +83,20 @@ class KarflexDatabaseHelper(context: Context) :
             )
             """.trimIndent()
         )
-
         db.execSQL(
             """
-            CREATE TABLE $TABLE_RENTALS (
+            CREATE TABLE IF NOT EXISTS $TABLE_RENTALS (
                 RentalID INTEGER PRIMARY KEY AUTOINCREMENT,
-                VehicleID INTEGER NOT NULL,
-                UserID INTEGER NOT NULL,
+                VehicleID INTEGER NOT NULL REFERENCES $TABLE_VEHICLE(VehicleID),
+                UserID INTEGER NOT NULL REFERENCES $TABLE_USERS($COL_USER_ID),
                 Duration INTEGER NOT NULL,
                 StartDate TEXT NOT NULL,
-                Status TEXT NOT NULL,
-                FOREIGN KEY (VehicleID) REFERENCES $TABLE_VEHICLE(VehicleID),
-                FOREIGN KEY (UserID) REFERENCES $TABLE_USERS(UserID)
+                Status TEXT NOT NULL
             )
             """.trimIndent()
         )
 
-        seedInitialData(db)
+        seedInitialVehiclesIfEmpty(db)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -105,14 +106,10 @@ class KarflexDatabaseHelper(context: Context) :
         onCreate(db)
     }
 
-    private fun seedInitialData(db: SQLiteDatabase) {
-        val defaultUser = ContentValues().apply {
-            put("FullName", "Adellia Valencia")
-            put("Email", "adel@karflex.com")
-            put("Password", "123456")
-            put("Phone", "081234567890")
+    private fun seedInitialVehiclesIfEmpty(db: SQLiteDatabase) {
+        db.rawQuery("SELECT COUNT(*) FROM $TABLE_VEHICLE", null).use { cursor ->
+            if (cursor.moveToFirst() && cursor.getInt(0) > 0) return
         }
-        db.insert(TABLE_USERS, null, defaultUser)
 
         val vehicles = listOf(
             ContentValues().apply {
@@ -158,51 +155,44 @@ class KarflexDatabaseHelper(context: Context) :
         }
     }
 
-    fun getUserById(userId: Int): DbUserRecord? {
+    fun isUsernameTaken(username: String): Boolean {
         readableDatabase.rawQuery(
-            "SELECT UserID, FullName, Email, Phone FROM $TABLE_USERS WHERE UserID = ?",
-            arrayOf(userId.toString())
-        ).use { cursor ->
-            if (cursor.moveToFirst()) {
-                val id = cursor.getInt(cursor.getColumnIndexOrThrow("UserID"))
-                val fullName = cursor.getString(cursor.getColumnIndexOrThrow("FullName")).orEmpty()
-                val email = cursor.getString(cursor.getColumnIndexOrThrow("Email")).orEmpty()
-                val phone = cursor.getString(cursor.getColumnIndexOrThrow("Phone")).orEmpty()
-                val username = email.substringBefore("@").ifEmpty { fullName }
-                return DbUserRecord(id, fullName, username, email, phone)
-            }
-        }
-        return null
+            "SELECT 1 FROM $TABLE_USERS WHERE $COL_USERNAME = ? LIMIT 1",
+            arrayOf(username)
+        ).use { return it.moveToFirst() }
     }
 
-    fun getVehicleById(vehicleId: Int): DbVehicleRecord? {
-        readableDatabase.rawQuery(
-            """
-            SELECT v.VehicleID, v.ModelName, v.Type, v.Brand, v.PricePerDay, v.Transmission, v.Image, v.Description,
-                   EXISTS(
-                       SELECT 1 FROM $TABLE_RENTALS r
-                       WHERE r.VehicleID = v.VehicleID AND LOWER(r.Status) = 'active'
-                   ) AS IsRented
-            FROM $TABLE_VEHICLE v
-            WHERE v.VehicleID = ?
-            """.trimIndent(),
-            arrayOf(vehicleId.toString())
-        ).use { cursor ->
-            if (cursor.moveToFirst()) {
-                return DbVehicleRecord(
-                    vehicleId = cursor.getInt(cursor.getColumnIndexOrThrow("VehicleID")),
-                    modelName = cursor.getString(cursor.getColumnIndexOrThrow("ModelName")).orEmpty(),
-                    type = cursor.getString(cursor.getColumnIndexOrThrow("Type")).orEmpty(),
-                    brand = cursor.getString(cursor.getColumnIndexOrThrow("Brand")).orEmpty(),
-                    pricePerDay = cursor.getInt(cursor.getColumnIndexOrThrow("PricePerDay")),
-                    transmission = cursor.getString(cursor.getColumnIndexOrThrow("Transmission")).orEmpty(),
-                    image = cursor.getString(cursor.getColumnIndexOrThrow("Image")),
-                    description = cursor.getString(cursor.getColumnIndexOrThrow("Description")),
-                    isRented = cursor.getInt(cursor.getColumnIndexOrThrow("IsRented")) == 1
-                )
-            }
+    fun registerUser(username: String, passwordHash: String, phoneNumber: String): Long {
+        val values = ContentValues().apply {
+            put(COL_USERNAME, username)
+            put(COL_PASSWORD, passwordHash)
+            put(COL_PHONE, phoneNumber)
+            put("FullName", username)
+            put("Phone", phoneNumber)
         }
-        return null
+        return writableDatabase.insert(TABLE_USERS, null, values)
+    }
+
+    fun getUserByUsername(username: String): User? {
+        readableDatabase.rawQuery(
+            "SELECT $COL_USER_ID, $COL_USERNAME, $COL_PASSWORD, $COL_PHONE " +
+                    "FROM $TABLE_USERS WHERE $COL_USERNAME = ? LIMIT 1",
+            arrayOf(username)
+        ).use { c ->
+            return if (c.moveToFirst()) User(c.getInt(0), c.getString(1), c.getString(2), c.getString(3))
+            else null
+        }
+    }
+
+    fun getUserById(userId: Int): User? {
+        readableDatabase.rawQuery(
+            "SELECT $COL_USER_ID, $COL_USERNAME, $COL_PASSWORD, $COL_PHONE " +
+                    "FROM $TABLE_USERS WHERE $COL_USER_ID = ? LIMIT 1",
+            arrayOf(userId.toString())
+        ).use { c ->
+            return if (c.moveToFirst()) User(c.getInt(0), c.getString(1), c.getString(2), c.getString(3))
+            else null
+        }
     }
 
     fun getAllVehicles(): List<DbVehicleRecord> {
@@ -236,6 +226,36 @@ class KarflexDatabaseHelper(context: Context) :
             }
         }
         return results
+    }
+
+    fun getVehicleById(vehicleId: Int): DbVehicleRecord? {
+        readableDatabase.rawQuery(
+            """
+            SELECT v.VehicleID, v.ModelName, v.Type, v.Brand, v.PricePerDay, v.Transmission, v.Image, v.Description,
+                   EXISTS(
+                       SELECT 1 FROM $TABLE_RENTALS r
+                       WHERE r.VehicleID = v.VehicleID AND LOWER(r.Status) = 'active'
+                   ) AS IsRented
+            FROM $TABLE_VEHICLE v
+            WHERE v.VehicleID = ?
+            """.trimIndent(),
+            arrayOf(vehicleId.toString())
+        ).use { cursor ->
+            if (cursor.moveToFirst()) {
+                return DbVehicleRecord(
+                    vehicleId = cursor.getInt(cursor.getColumnIndexOrThrow("VehicleID")),
+                    modelName = cursor.getString(cursor.getColumnIndexOrThrow("ModelName")).orEmpty(),
+                    type = cursor.getString(cursor.getColumnIndexOrThrow("Type")).orEmpty(),
+                    brand = cursor.getString(cursor.getColumnIndexOrThrow("Brand")).orEmpty(),
+                    pricePerDay = cursor.getInt(cursor.getColumnIndexOrThrow("PricePerDay")),
+                    transmission = cursor.getString(cursor.getColumnIndexOrThrow("Transmission")).orEmpty(),
+                    image = cursor.getString(cursor.getColumnIndexOrThrow("Image")),
+                    description = cursor.getString(cursor.getColumnIndexOrThrow("Description")),
+                    isRented = cursor.getInt(cursor.getColumnIndexOrThrow("IsRented")) == 1
+                )
+            }
+        }
+        return null
     }
 
     fun createRental(
@@ -303,6 +323,7 @@ class KarflexDatabaseHelper(context: Context) :
         }
         return results
     }
+
     fun updateRentalDuration(rentalId: Int, newDuration: Int): Int {
         val values = ContentValues().apply {
             put("Duration", newDuration)
@@ -323,4 +344,3 @@ class KarflexDatabaseHelper(context: Context) :
         )
     }
 }
-
