@@ -1,0 +1,51 @@
+<resources>
+    <!-- Always light and maroon, so the auth screens look the same in dark mode -->
+    <style name="Theme.KarFlex.Auth" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/kf_maroon</item>
+        <item name="android:windowBackground">@color/kf_maroon</item>
+        <item name="android:textCursorDrawable">@null</item>
+        <item name="android:colorControlActivated">@color/kf_maroon</item>
+        <item name="colorControlActivated">@color/kf_maroon</item>
+    </style>
+
+    <style name="KfLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/kf_text_primary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="KfFieldBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:background">@drawable/bg_kf_input</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:addStatesFromChildren">true</item>
+    </style>
+
+    <style name="KfFieldEdit">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@null</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:textColor">@color/kf_text_primary</item>
+        <item name="android:textColorHint">@color/kf_text_hint</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="KfFieldIcon">
+        <item name="android:layout_width">18dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:tint">@color/kf_text_hint</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+</resources>
