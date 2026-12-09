@@ -1,0 +1,64 @@
+<resources>
+    <string name="kf_tagline">Your next journey starts here</string>
+    <string name="kf_brand">KarFlex</string>
+    <string name="kf_footer">A secure start to every journey.</string>
+    <string name="kf_cd_back">Back</string>
+    <string name="kf_cd_logo">KarFlex logo</string>
+    <string name="kf_cd_toggle_password">Show or hide password</string>
+
+    <string name="kf_label_username">Username</string>
+    <string name="kf_label_password">Password</string>
+    <string name="kf_label_phone">Phone number</string>
+    <string name="kf_label_otp">Verification code</string>
+    <string name="kf_hint_username">Enter your username</string>
+    <string name="kf_hint_password">Enter your password</string>
+    <string name="kf_hint_phone">+62 812 3456 7890</string>
+    <string name="kf_hint_otp">– – – –</string>
+
+    <!-- Login -->
+    <string name="kf_login_eyebrow">The road is calling</string>
+    <string name="kf_login_title">Welcome back.</string>
+    <string name="kf_login_subtitle">Your next journey is just a few taps away.</string>
+    <string name="kf_login_button">Log In</string>
+    <string name="kf_login_to_register">Don\'t have an account? Register here!</string>
+    <string name="kf_login_to_register_link">Register here!</string>
+
+    <!-- Register -->
+    <string name="kf_register_eyebrow">Let\'s get you started</string>
+    <string name="kf_register_title">Create account.</string>
+    <string name="kf_register_subtitle">More freedom. More places. More you.</string>
+    <string name="kf_register_button">Register</string>
+    <string name="kf_register_to_login">Already have an account? Log in here</string>
+    <string name="kf_register_to_login_link">Log in here</string>
+
+    <!-- OTP -->
+    <string name="kf_otp_eyebrow">One last step</string>
+    <string name="kf_otp_title">OTP verification.</string>
+    <string name="kf_otp_subtitle">Enter the 4-digit SMS code sent to\n%1$s</string>
+    <string name="kf_otp_button">Verify</string>
+    <string name="kf_otp_resend">Didn\'t receive a code? Resend code</string>
+    <string name="kf_otp_resend_link">Resend code</string>
+    <string name="kf_otp_resend_wait">Resend code in %1$ds</string>
+
+    <!-- Toast messages -->
+    <string name="kf_err_username_empty">Username must be filled</string>
+    <string name="kf_err_password_empty">Password must be filled</string>
+    <string name="kf_err_phone_empty">Phone number must be filled</string>
+    <string name="kf_err_all_empty">All fields must be filled</string>
+    <string name="kf_err_user_not_found">Username is not registered</string>
+    <string name="kf_err_wrong_password">Incorrect password</string>
+    <string name="kf_err_username_taken">Username is already registered, please choose another one</string>
+    <string name="kf_err_password_short">Password must be at least 6 characters long</string>
+    <string name="kf_err_phone_short">Phone number must be at least 10 digits long</string>
+    <string name="kf_err_otp_empty">OTP code must be filled</string>
+    <string name="kf_err_otp_invalid">Invalid OTP code</string>
+    <string name="kf_err_register_failed">Registration failed, please try again</string>
+    <string name="kf_msg_register_success">Registration successful, please log in</string>
+    <string name="kf_msg_otp_sent">OTP code sent via SMS to %1$s</string>
+    <string name="kf_msg_otp_sms_failed">SMS could not be sent, your code is shown in the notification instead</string>
+
+    <!-- Notification used as a local copy of the SMS -->
+    <string name="kf_notif_channel_name">Verification codes</string>
+    <string name="kf_notif_title">KarFlex</string>
+    <string name="kf_sms_text">Your KarFlex verification code is %1$s. Do not share this code with anyone.</string>
+</resources>

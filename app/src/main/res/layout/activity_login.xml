@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/kf_maroon"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="24dp" />
+
+        <include layout="@layout/layout_kf_header" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_kf_card"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.15"
+                android:text="@string/kf_login_eyebrow"
+                android:textAllCaps="true"
+                android:textColor="@color/kf_maroon"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:letterSpacing="-0.03"
+                android:text="@string/kf_login_title"
+                android:textColor="@color/kf_text_primary"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/kf_login_subtitle"
+                android:textColor="@color/kf_text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                style="@style/KfLabel"
+                android:layout_marginTop="24dp"
+                android:text="@string/kf_label_username" />
+
+            <LinearLayout style="@style/KfFieldBox">
+
+                <ImageView
+                    style="@style/KfFieldIcon"
+                    android:src="@drawable/ic_kf_user" />
+
+                <EditText
+                    android:id="@+id/etUsername"
+                    style="@style/KfFieldEdit"
+                    android:autofillHints="username"
+                    android:hint="@string/kf_hint_username"
+                    android:imeOptions="actionNext"
+                    android:inputType="textNoSuggestions" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/KfLabel"
+                android:layout_marginTop="16dp"
+                android:text="@string/kf_label_password" />
+
+            <LinearLayout style="@style/KfFieldBox">
+
+                <ImageView
+                    style="@style/KfFieldIcon"
+                    android:src="@drawable/ic_kf_lock" />
+
+                <EditText
+                    android:id="@+id/etPassword"
+                    style="@style/KfFieldEdit"
+                    android:autofillHints="password"
+                    android:hint="@string/kf_hint_password"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword" />
+
+                <ImageView
+                    android:id="@+id/ivTogglePassword"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/kf_cd_toggle_password"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_kf_eye"
+                    android:tint="@color/kf_text_hint" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="24dp">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_kf_button"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="@string/kf_login_button"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_kf_arrow_forward"
+                    android:tint="@color/white" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvGoRegister"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="@string/kf_login_to_register"
+                android:textColor="@color/kf_text_primary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="24dp"
+            android:drawableStart="@drawable/ic_kf_lock"
+            android:drawablePadding="6dp"
+            android:drawableTint="@color/kf_footer"
+            android:gravity="center"
+            android:text="@string/kf_footer"
+            android:textColor="@color/kf_footer"
+            android:textSize="10sp" />
+    </LinearLayout>
+</ScrollView>

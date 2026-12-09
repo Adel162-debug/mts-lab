@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kf_maroon">#7B1F34</color>
+    <color name="kf_maroon_dark">#6B1D2F</color>
+    <color name="kf_cream">#FFFBEF</color>
+    <color name="kf_field_bg">#FFFDF7</color>
+    <color name="kf_field_border">#E6DFD0</color>
+    <color name="kf_text_primary">#2B2421</color>
+    <color name="kf_text_secondary">#6F655F</color>
+    <color name="kf_text_hint">#8C827B</color>
+    <color name="kf_rose">#C98B99</color>
+    <color name="kf_circle">#9A3A50</color>
+    <color name="kf_dash">#99FFFFFF</color>
+    <color name="kf_tagline">#D9B0BA</color>
+    <color name="kf_footer">#D9B0BA</color>
+</resources>
