@@ -1,89 +1,72 @@
 package com.example.homepageproject.adapter
 
-import android.app.AlertDialog
 import android.content.Context
-import android.text.InputType
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.homepageproject.R
 import com.example.homepageproject.model.Rental
+import java.text.NumberFormat
+import java.util.Locale
 
 class RentalAdapter(
     private val context: Context,
-    private val rentalList: List<Rental>,
-    private val onDataChanged: () -> Unit
-) : RecyclerView.Adapter<RentalAdapter.ViewHolder>() {
+    private var rentalList: List<Rental>
+) : RecyclerView.Adapter<RentalAdapter.RentalViewHolder>() {
 
-    class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val ivRentalImg: ImageView = itemView.findViewById(R.id.ivRentalImg)
-        val tvRentalModel: TextView = itemView.findViewById(R.id.tvRentalModel)
-        val tvRentalDuration: TextView = itemView.findViewById(R.id.tvRentalDuration)
-        val btnUpdateDuration: Button = itemView.findViewById(R.id.btnUpdateDuration)
-        val btnCancelRental: Button = itemView.findViewById(R.id.btnCancelRental)
+    class RentalViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val ivRentalVehicle: ImageView = itemView.findViewById(R.id.ivRentalVehicle)
+        val tvRentalVehicleName: TextView = itemView.findViewById(R.id.tvRentalVehicleName)
+        val tvRentalStatus: TextView = itemView.findViewById(R.id.tvRentalStatus)
+        val tvRentalDate: TextView = itemView.findViewById(R.id.tvRentalDate)
+        val tvRentalTotalPrice: TextView = itemView.findViewById(R.id.tvRentalTotalPrice)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(context).inflate(R.layout.item_my_rental, parent, false)
-        return ViewHolder(view)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RentalViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_rental, parent, false)
+        return RentalViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: RentalViewHolder, position: Int) {
         val rental = rentalList[position]
 
-        holder.tvRentalModel.text = "${rental.brand} ${rental.modelName}"
-        holder.tvRentalDuration.text = "Durasi: ${rental.durationDays} Hari"
-        Glide.with(context).load(rental.imageUrl).into(holder.ivRentalImg)
+        holder.tvRentalVehicleName.text = "${rental.brand} ${rental.vehicleName}"
+        holder.tvRentalDate.text = "${rental.rentalDate} (${rental.durationDays} Days)"
 
-        holder.btnUpdateDuration.setOnClickListener { showUpdateDialog(rental) }
-        holder.btnCancelRental.setOnClickListener { showCancelDialog(rental) }
-    }
+        val formattedPrice = NumberFormat.getNumberInstance(Locale("in", "ID"))
+            .format(rental.totalPrice)
+        holder.tvRentalTotalPrice.text = "Total: Rp $formattedPrice"
 
-    private fun showUpdateDialog(rental: Rental) {
-        val input = EditText(context).apply {
-            inputType = InputType.TYPE_CLASS_NUMBER
-            hint = "Masukkan durasi baru (hari)"
-            setText(rental.durationDays.toString())
+        holder.tvRentalStatus.text = rental.status
+        if (rental.status.equals("Active", ignoreCase = true)) {
+            holder.tvRentalStatus.setBackgroundColor(Color.parseColor("#E8F5E9"))
+            holder.tvRentalStatus.setTextColor(Color.parseColor("#2E7D32"))
+        } else {
+            holder.tvRentalStatus.setBackgroundColor(Color.parseColor("#EFECE9"))
+            holder.tvRentalStatus.setTextColor(Color.parseColor("#5C534E"))
         }
 
-        AlertDialog.Builder(context)
-            .setTitle("Update Durasi Sewa")
-            .setView(input)
-            .setPositiveButton("Simpan") { _, _ ->
-                val valStr = input.text.toString().trim()
-                val newDuration = valStr.toIntOrNull() ?: 0
-
-                if (newDuration <= 0) {
-                    Toast.makeText(context, "Durasi harus angka lebih dari 0!", Toast.LENGTH_SHORT).show()
-                } else {
-                    dbHelper.updateRentalDuration(rental.rentalId, newDuration)
-                    Toast.makeText(context, "Durasi berhasil diperbarui!", Toast.LENGTH_SHORT).show()
-                    onDataChanged()
-                }
-            }
-            .setNegativeButton("Batal", null)
-            .show()
-    }
-
-    private fun showCancelDialog(rental: Rental) {
-        AlertDialog.Builder(context)
-            .setTitle("Batalkan Sewa")
-            .setMessage("Yakin ingin membatalkan sewa ${rental.modelName}?")
-            .setPositiveButton("Ya, Batalkan") { _, _ ->
-                dbHelper.deleteRental(rental.rentalId)
-                Toast.makeText(context, "Rental berhasil dibatalkan.", Toast.LENGTH_SHORT).show()
-                onDataChanged()
-            }
-            .setNegativeButton("Tidak", null)
-            .show()
+        if (rental.imageUrl.isNotEmpty()) {
+            Glide.with(context)
+                .load(rental.imageUrl)
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_gallery)
+                .into(holder.ivRentalVehicle)
+        } else {
+            holder.ivRentalVehicle.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
     }
 
     override fun getItemCount(): Int = rentalList.size
+
+    fun updateData(newList: List<Rental>) {
+        rentalList = newList
+        notifyDataSetChanged()
+    }
 }

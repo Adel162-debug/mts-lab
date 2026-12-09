@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -18,14 +19,17 @@ import java.util.Locale
 
 class VehicleAdapter (
     private val context: Context,
-    private val vehicleList: List<Vehicle>
+    private var vehicleList: List<Vehicle>,
+    private val onRentClick: (Vehicle) -> Unit
 ) : RecyclerView.Adapter<VehicleAdapter.ViewHolder>() {
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val cardVehicle: CardView = itemView.findViewById(R.id.cardVehicle)
+        val cardVehicle: CardView = itemView.findViewById(R.id.cvCardVehicle)
         val ivVehicleImg: ImageView = itemView.findViewById(R.id.ivVehicleImg)
+        val tvStatusBadge: TextView = itemView.findViewById(R.id.tvStatusBadge)
+        val tvBrand: TextView = itemView.findViewById(R.id.tvBrand)
         val tvModelName: TextView = itemView.findViewById(R.id.tvModelName)
-        val tvBrandTrans: TextView = itemView.findViewById(R.id.tvBrandTrans)
+        val tvTransmission: TextView = itemView.findViewById(R.id.tvTransmission)
         val tvPrice: TextView = itemView.findViewById(R.id.tvPrice)
     }
 
@@ -37,26 +41,42 @@ class VehicleAdapter (
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val v = vehicleList[position]
 
+        holder.tvBrand.text = v.brand
         holder.tvModelName.text = v.modelName
-        holder.tvBrandTrans.text = "${v.brand} • ${v.transmission}"
+        holder.tvTransmission.text = v.transmission
 
-        // Format IDR
-        val formatRupiah = NumberFormat.getCurrencyInstance(Locale("id", "ID"))
-        holder.tvPrice.text = "${formatRupiah.format(v.pricePerDay)} / hari"
+        val formatRupiah = NumberFormat.getCurrencyInstance(Locale("id", "ID")).apply {
+            maximumFractionDigits = 0
+        }
+        holder.tvPrice.text = formatRupiah.format(v.pricePerDay)
 
-        Glide.with(context).load(v.imageUrl).into(holder.ivVehicleImg)
+        Glide.with(context)
+            .load(v.imageUrl)
+            .placeholder(R.mipmap.ic_launcher)
+            .into(holder.ivVehicleImg)
 
-        // Card background merah kalau sedang disewa
         if (v.isRented) {
+            holder.tvStatusBadge.text = "• Rented Out"
+            holder.tvStatusBadge.setTextColor(Color.parseColor("#B71C1C"))
             holder.cardVehicle.setCardBackgroundColor(Color.parseColor("#FFCDD2"))
         } else {
-            holder.cardVehicle.setCardBackgroundColor(Color.WHITE)
+            holder.tvStatusBadge.text = "• Available"
+            holder.tvStatusBadge.setTextColor(Color.parseColor("#6B1D2F"))
+            holder.cardVehicle.setCardBackgroundColor(Color.parseColor("#FAF7F2"))
         }
 
-
         holder.itemView.setOnClickListener {
+            Toast.makeText(context, "Klik: ${v.brand} ${v.modelName}", Toast.LENGTH_SHORT).show()
+        }
+        holder.itemView.setOnClickListener {
+            onRentClick(v)
         }
     }
 
     override fun getItemCount(): Int = vehicleList.size
+
+    fun updateData(newList: List<Vehicle>) {
+        vehicleList = newList
+        notifyDataSetChanged()
+    }
 }
