@@ -205,6 +205,39 @@ class KarflexDatabaseHelper(context: Context) :
         return null
     }
 
+    fun getAllVehicles(): List<DbVehicleRecord> {
+        val results = mutableListOf<DbVehicleRecord>()
+        readableDatabase.rawQuery(
+            """
+            SELECT v.VehicleID, v.ModelName, v.Type, v.Brand, v.PricePerDay, v.Transmission, v.Image, v.Description,
+                   EXISTS(
+                       SELECT 1 FROM $TABLE_RENTALS r
+                       WHERE r.VehicleID = v.VehicleID AND LOWER(r.Status) = 'active'
+                   ) AS IsRented
+            FROM $TABLE_VEHICLE v
+            ORDER BY v.VehicleID ASC
+            """.trimIndent(),
+            null
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                results.add(
+                    DbVehicleRecord(
+                        vehicleId = cursor.getInt(cursor.getColumnIndexOrThrow("VehicleID")),
+                        modelName = cursor.getString(cursor.getColumnIndexOrThrow("ModelName")).orEmpty(),
+                        type = cursor.getString(cursor.getColumnIndexOrThrow("Type")).orEmpty(),
+                        brand = cursor.getString(cursor.getColumnIndexOrThrow("Brand")).orEmpty(),
+                        pricePerDay = cursor.getInt(cursor.getColumnIndexOrThrow("PricePerDay")),
+                        transmission = cursor.getString(cursor.getColumnIndexOrThrow("Transmission")).orEmpty(),
+                        image = cursor.getString(cursor.getColumnIndexOrThrow("Image")),
+                        description = cursor.getString(cursor.getColumnIndexOrThrow("Description")),
+                        isRented = cursor.getInt(cursor.getColumnIndexOrThrow("IsRented")) == 1
+                    )
+                )
+            }
+        }
+        return results
+    }
+
     fun createRental(
         vehicleId: Int,
         userId: Int,
