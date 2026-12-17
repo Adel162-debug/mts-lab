@@ -7,9 +7,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.model.GlideUrl
+import com.bumptech.glide.load.model.LazyHeaders
 import com.example.homepageproject.R
 import com.example.homepageproject.model.Vehicle
 import java.text.NumberFormat
@@ -49,14 +52,25 @@ class VehicleAdapter(
         }
         holder.tvPrice.text = formatRupiah.format(v.pricePerDay)
 
-        val imageResId = if (v.imageUrl.isNotEmpty() && !v.imageUrl.startsWith("http")) {
-            context.resources.getIdentifier(v.imageUrl, "drawable", context.packageName)
-        } else {
-            0
+        val isBrio = v.modelName.contains("brio", ignoreCase = true) ||
+                v.imageUrl.contains("brio", ignoreCase = true)
+
+        val modelToLoad: Any = when {
+            isBrio -> "file:///android_asset/brio.jpg"
+            v.imageUrl.startsWith("http", ignoreCase = true) -> GlideUrl(
+                v.imageUrl,
+                LazyHeaders.Builder()
+                    .addHeader(
+                        "User-Agent",
+                        "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36"
+                    )
+                    .build()
+            )
+            else -> R.mipmap.ic_launcher
         }
 
         Glide.with(context)
-            .load(if (imageResId != 0) imageResId else v.imageUrl.ifEmpty { R.mipmap.ic_launcher })
+            .load(modelToLoad)
             .placeholder(R.mipmap.ic_launcher)
             .error(R.mipmap.ic_launcher)
             .into(holder.ivVehicleImg)
@@ -75,7 +89,15 @@ class VehicleAdapter(
             onVehicleClick(v)
         }
         holder.cardVehicle.setOnLongClickListener {
-            onRentClick(v)
+            if (v.isRented) {
+                Toast.makeText(
+                    context,
+                    "${v.brand} ${v.modelName} is currently rented out.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                onRentClick(v)
+            }
             true
         }
     }

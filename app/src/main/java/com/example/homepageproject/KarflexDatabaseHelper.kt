@@ -6,6 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.example.homepageproject.model.User
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -38,7 +39,7 @@ class KarflexDatabaseHelper(context: Context) :
 
     companion object {
         const val DB_NAME = "karflex.db"
-        const val DB_VERSION = 1
+        const val DB_VERSION = 3
 
         const val TABLE_USERS = "Users"
         const val COL_USER_ID = "UserID"
@@ -136,7 +137,7 @@ class KarflexDatabaseHelper(context: Context) :
                 put("Brand", "Mitsubishi")
                 put("PricePerDay", 650000)
                 put("Transmission", "Automatic")
-                put("Image", "pajero")
+                put("Image", "honda")
                 put("Description", "Bold design and strong performance built for both highway cruising and tough terrain.")
             },
             ContentValues().apply {
@@ -145,7 +146,7 @@ class KarflexDatabaseHelper(context: Context) :
                 put("Brand", "Toyota")
                 put("PricePerDay", 550000)
                 put("Transmission", "Automatic")
-                put("Image", "innova")
+                put("Image", "yamaha")
                 put("Description", "Spacious cabin, reliable performance, and smooth ride suited for family trips and long journeys.")
             }
         )
@@ -155,11 +156,88 @@ class KarflexDatabaseHelper(context: Context) :
         }
     }
 
+    fun upsertVehicleFromJson(
+        vehicleId: Int,
+        modelName: String,
+        type: String,
+        brand: String,
+        pricePerDay: Int,
+        transmission: String,
+        image: String,
+        description: String
+    ): Int {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put("ModelName", modelName)
+            put("Type", type)
+            put("Brand", brand)
+            put("PricePerDay", pricePerDay)
+            put("Transmission", transmission)
+            put("Image", image)
+            put("Description", description)
+        }
+
+        if (vehicleId > 0) {
+            val updated = db.update(
+                TABLE_VEHICLE,
+                values,
+                "VehicleID = ?",
+                arrayOf(vehicleId.toString())
+            )
+            if (updated > 0) {
+                return vehicleId
+            }
+            values.put("VehicleID", vehicleId)
+            val insertedId = db.insert(TABLE_VEHICLE, null, values)
+            if (insertedId != -1L) {
+                return insertedId.toInt()
+            }
+        }
+
+        db.rawQuery(
+            "SELECT VehicleID FROM $TABLE_VEHICLE WHERE LOWER(ModelName) = LOWER(?) AND LOWER(Brand) = LOWER(?) LIMIT 1",
+            arrayOf(modelName, brand)
+        ).use { cursor ->
+            if (cursor.moveToFirst()) {
+                val existingId = cursor.getInt(0)
+                db.update(
+                    TABLE_VEHICLE,
+                    values,
+                    "VehicleID = ?",
+                    arrayOf(existingId.toString())
+                )
+                return existingId
+            }
+        }
+
+        val newId = db.insert(TABLE_VEHICLE, null, values)
+        return if (newId != -1L) newId.toInt() else -1
+    }
+
+    fun removeVehiclesNotInIds(keepIds: List<Int>) {
+        if (keepIds.isEmpty()) return
+        val db = writableDatabase
+        val placeholders = keepIds.joinToString(",") { "?" }
+        val args = keepIds.map { it.toString() }.toTypedArray()
+
+        db.delete(
+            TABLE_RENTALS,
+            "VehicleID NOT IN ($placeholders) AND LOWER(Status) != 'active'",
+            args
+        )
+        db.delete(
+            TABLE_VEHICLE,
+            "VehicleID NOT IN ($placeholders) AND VehicleID NOT IN (SELECT VehicleID FROM $TABLE_RENTALS WHERE LOWER(Status) = 'active')",
+            args
+        )
+    }
+
     fun isUsernameTaken(username: String): Boolean {
-        readableDatabase.rawQuery(
-            "SELECT 1 FROM $TABLE_USERS WHERE $COL_USERNAME = ? LIMIT 1",
-            arrayOf(username)
-        ).use { return it.moveToFirst() }
+        val db = readableDatabase
+        val sql = "SELECT 1 FROM Users WHERE Username = ? LIMIT 1"
+        db.rawQuery(sql, arrayOf(username)).use { cursor ->
+            return cursor.moveToFirst()
+        }
     }
 
     fun registerUser(username: String, passwordHash: String, phoneNumber: String): Long {
@@ -174,14 +252,19 @@ class KarflexDatabaseHelper(context: Context) :
     }
 
     fun getUserByUsername(username: String): User? {
-        readableDatabase.rawQuery(
-            "SELECT $COL_USER_ID, $COL_USERNAME, $COL_PASSWORD, $COL_PHONE " +
-                    "FROM $TABLE_USERS WHERE $COL_USERNAME = ? LIMIT 1",
-            arrayOf(username)
-        ).use { c ->
-            return if (c.moveToFirst()) User(c.getInt(0), c.getString(1), c.getString(2), c.getString(3))
-            else null
+        val db = readableDatabase
+        val sql = "SELECT UserID, Username, Password, PhoneNumber FROM Users WHERE Username = ? LIMIT 1"
+        db.rawQuery(sql, arrayOf(username)).use { cursor ->
+            if (cursor.moveToFirst()) {
+                return User(
+                    userId = cursor.getInt(0),
+                    username = cursor.getString(1),
+                    passwordHash = cursor.getString(2),
+                    phoneNumber = cursor.getString(3)
+                )
+            }
         }
+        return null
     }
 
     fun getUserById(userId: Int): User? {
@@ -196,6 +279,8 @@ class KarflexDatabaseHelper(context: Context) :
     }
 
     fun getAllVehicles(): List<DbVehicleRecord> {
+        seedInitialVehiclesIfEmpty(writableDatabase)
+        autoCompleteExpiredRentals()
         val results = mutableListOf<DbVehicleRecord>()
         readableDatabase.rawQuery(
             """
@@ -229,6 +314,7 @@ class KarflexDatabaseHelper(context: Context) :
     }
 
     fun getVehicleById(vehicleId: Int): DbVehicleRecord? {
+        autoCompleteExpiredRentals()
         readableDatabase.rawQuery(
             """
             SELECT v.VehicleID, v.ModelName, v.Type, v.Brand, v.PricePerDay, v.Transmission, v.Image, v.Description,
@@ -274,7 +360,90 @@ class KarflexDatabaseHelper(context: Context) :
         return writableDatabase.insert(TABLE_RENTALS, null, values)
     }
 
+    fun autoCompleteExpiredRentals(
+        currentDateStr: String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+    ) {
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+            isLenient = false
+        }
+        val currentDate = try {
+            sdf.parse(currentDateStr)
+        } catch (_: Exception) {
+            null
+        } ?: return
+
+        val db = writableDatabase
+        val expiredIds = mutableListOf<Int>()
+
+        db.rawQuery(
+            "SELECT RentalID, StartDate, Duration FROM $TABLE_RENTALS WHERE LOWER(Status) = 'active'",
+            null
+        ).use { cursor ->
+            val cal = Calendar.getInstance()
+            while (cursor.moveToNext()) {
+                val rentalId = cursor.getInt(0)
+                val startDateStr = cursor.getString(1).orEmpty().trim()
+                val durationDays = cursor.getInt(2)
+                val startDate = try {
+                    sdf.parse(startDateStr)
+                } catch (_: Exception) {
+                    null
+                } ?: continue
+
+                cal.time = startDate
+                cal.add(Calendar.DAY_OF_YEAR, durationDays)
+                val endDate = cal.time
+
+                if (currentDate.after(endDate)) {
+                    expiredIds.add(rentalId)
+                }
+            }
+        }
+
+        for (id in expiredIds) {
+            val values = ContentValues().apply {
+                put("Status", "Completed")
+            }
+            db.update(TABLE_RENTALS, values, "RentalID = ?", arrayOf(id.toString()))
+        }
+    }
+
+    fun getActiveRentalsByUser(userId: Int): List<DbRentalHistoryRecord> {
+        autoCompleteExpiredRentals()
+        val results = mutableListOf<DbRentalHistoryRecord>()
+
+        readableDatabase.rawQuery(
+            """
+            SELECT r.RentalID, r.VehicleID, r.UserID, v.ModelName, v.Brand,
+                   r.StartDate, r.Duration, r.Status, v.Image
+            FROM $TABLE_RENTALS r
+            LEFT JOIN $TABLE_VEHICLE v ON r.VehicleID = v.VehicleID
+            WHERE r.UserID = ? AND LOWER(r.Status) = 'active'
+            ORDER BY r.RentalID DESC
+            """.trimIndent(),
+            arrayOf(userId.toString())
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                results.add(
+                    DbRentalHistoryRecord(
+                        rentalId = cursor.getInt(cursor.getColumnIndexOrThrow("RentalID")),
+                        vehicleId = cursor.getInt(cursor.getColumnIndexOrThrow("VehicleID")),
+                        userId = cursor.getInt(cursor.getColumnIndexOrThrow("UserID")),
+                        modelName = cursor.getString(cursor.getColumnIndexOrThrow("ModelName")).orEmpty(),
+                        brand = cursor.getString(cursor.getColumnIndexOrThrow("Brand")).orEmpty(),
+                        startDate = cursor.getString(cursor.getColumnIndexOrThrow("StartDate")).orEmpty(),
+                        duration = cursor.getInt(cursor.getColumnIndexOrThrow("Duration")),
+                        status = cursor.getString(cursor.getColumnIndexOrThrow("Status")).orEmpty(),
+                        image = cursor.getString(cursor.getColumnIndexOrThrow("Image"))
+                    )
+                )
+            }
+        }
+        return results
+    }
+
     fun getRentalHistoryByUser(userId: Int, query: String = ""): List<DbRentalHistoryRecord> {
+        autoCompleteExpiredRentals()
         val results = mutableListOf<DbRentalHistoryRecord>()
         val trimmed = query.trim()
         val sql = if (trimmed.isEmpty()) {

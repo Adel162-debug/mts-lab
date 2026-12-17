@@ -1,0 +1,67 @@
+﻿
+12-10 13:41:36.020  4753  4909 E msys    : E[N data-request]_HandleDataResponse(2108)=>Data request error 
+for task 065BBC5A-2E82-466C-8A3F-8A62CF4A68CC (response type 1): java.net.ConnectException: Failed to 
+connect to /57.144.145.32:443
+12-10 13:41:36.038  4753  4909 E msys    : E[N data-request]_HandleDataResponse(2108)=>Data request error 
+for task D4E6E182-7D5A-4BC1-9CCF-B5D60999AD49 (response type 1): java.net.UnknownHostException: Unable to 
+resolve host "dit.whatsapp.net": No address associated with hostname
+12-10 13:44:47.082 14968 15179 I SAMSUNGWALLET[ID]: [WalletStartup] init volley queue
+12-10 13:44:47.082 14968 15179 I SAMSUNGWALLET[ID]: [VolleyManager] Volley queue is initialized
+12-10 13:44:47.375 14968 15179 I SAMSUNGWALLET[ID]: [WalletStartup] onComplete : init volley queue
+12-10 13:45:22.710 16619 16648 W System.err: java.net.UnknownHostException: Unable to resolve host 
+"dvs.samsungmobile.com": No address associated with hostname
+12-10 13:45:22.716 16619 16648 W System.err: java.net.UnknownHostException: Unable to resolve host 
+"dvs.samsungmobile.com": No address associated with hostname
+12-10 13:51:24.237 19616 19767 I SAMSUNGWALLET[ID]: [WalletStartup] init volley queue
+12-10 13:51:24.237 19616 19767 I SAMSUNGWALLET[ID]: [VolleyManager] Volley queue is initialized
+12-10 13:51:24.592 19616 19767 I SAMSUNGWALLET[ID]: [WalletStartup] onComplete : init volley queue
+12-10 13:52:35.674 21268 21411 I SAMSUNGWALLET[ID]: [WalletStartup] init volley queue
+12-10 13:52:35.674 21268 21411 I SAMSUNGWALLET[ID]: [VolleyManager] Volley queue is initialized
+12-10 13:52:36.101 21268 21411 I SAMSUNGWALLET[ID]: [WalletStartup] onComplete : init volley queue
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: Volley error
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: com.android.volley.ParseError: org.json.JSONException: 
+Value [{"id":1,"model_name":"Honda Vario 160","type":"Motorcycle","brand":"Honda","price_per_day":90000,"tra
+nsmission":"Automatic","image_url":"https:\/\/honda-motor.id\/wp-content\/uploads\/2024\/02\/New-Honda-Vario
+-160-CBS-Active-Matte-Black.png","description":"A nimble scooter with excellent fuel economy, ideal for 
+city mobility."},{"id":2,"model_name":"Yamaha NMAX","type":"Motorcycle","brand":"Yamaha","price_per_day":100
+000,"transmission":"Automatic","image_url":"https:\/\/yamahacianjur.com\/wp-content\/uploads\/2023\/10\/NMAX
+-STD.jpg","description":"A premium automatic motorcycle offering comfort for long-distance 
+rides."},{"id":3,"model_name":"Toyota Avanza","type":"Car","brand":"Toyota","price_per_day":350000,"transmis
+sion":"Manual","image_url":"https:\/\/d1g6w7sntckt92.cloudfront.net\/public\/images\/car_gallery_images\/vUY
+y6ktf3RYqwaQJtfpyXox5h2FhAsvfgeu01QEy.jpg","description":"A family MPV with 7-passenger capacity, suitable 
+for long trips."},{"id":4,"model_name":"Honda Brio","type":"Car","brand":"Honda","price_per_day":300000,"tra
+nsmission":"Automatic","image_url":"https:\/\/dealermobilhondabanjarmasin.com\/wp-content\/uploads\/2018\/09
+\/All-New-brio-Banjarmasin.png","description":"A nimble, fuel-efficient city car for everyday use."}] of 
+type org.json.JSONArray cannot be converted to JSONObject
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: 	at 
+com.android.volley.toolbox.JsonObjectRequest.parseNetworkResponse(JsonObjectRequest.java:103)
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: 	at 
+com.android.volley.NetworkDispatcher.processRequest(NetworkDispatcher.java:144)
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: 	at 
+com.android.volley.NetworkDispatcher.processRequest(NetworkDispatcher.java:111)
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: 	at 
+com.android.volley.NetworkDispatcher.run(NetworkDispatcher.java:90)
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: Caused by: org.json.JSONException: Value 
+[{"id":1,"model_name":"Honda Vario 160","type":"Motorcycle","brand":"Honda","price_per_day":90000,"transmiss
+ion":"Automatic","image_url":"https:\/\/honda-motor.id\/wp-content\/uploads\/2024\/02\/New-Honda-Vario-160-C
+BS-Active-Matte-Black.png","description":"A nimble scooter with excellent fuel economy, ideal for city 
+mobility."},{"id":2,"model_name":"Yamaha NMAX","type":"Motorcycle","brand":"Yamaha","price_per_day":100000,"
+transmission":"Automatic","image_url":"https:\/\/yamahacianjur.com\/wp-content\/uploads\/2023\/10\/NMAX-STD.
+jpg","description":"A premium automatic motorcycle offering comfort for long-distance 
+rides."},{"id":3,"model_name":"Toyota Avanza","type":"Car","brand":"Toyota","price_per_day":350000,"transmis
+sion":"Manual","image_url":"https:\/\/d1g6w7sntckt92.cloudfront.net\/public\/images\/car_gallery_images\/vUY
+y6ktf3RYqwaQJtfpyXox5h2FhAsvfgeu01QEy.jpg","description":"A family MPV with 7-passenger capacity, suitable 
+for long trips."},{"id":4,"model_name":"Honda Brio","type":"Car","brand":"Honda","price_per_day":300000,"tra
+nsmission":"Automatic","image_url":"https:\/\/dealermobilhondabanjarmasin.com\/wp-content\/uploads\/2018\/09
+\/All-New-brio-Banjarmasin.png","description":"A nimble, fuel-efficient city car for everyday use."}] of 
+type org.json.JSONArray cannot be converted to JSONObject
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: 	at org.json.JSON.typeMismatch(JSON.java:112)
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: 	at org.json.JSONObject.<init>(JSONObject.java:172)
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: 	at org.json.JSONObject.<init>(JSONObject.java:185)
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: 	at 
+com.android.volley.toolbox.JsonObjectRequest.parseNetworkResponse(JsonObjectRequest.java:98)
+12-10 13:58:25.417 22783 22783 E KarFlexVolley: 	... 3 more
+12-10 13:58:25.420 22783 22783 I Toast   : show: caller = 
+com.example.homepageproject.MainActivity.fetchVehiclesFromJsonWithVolley$lambda$11:273 
+
+

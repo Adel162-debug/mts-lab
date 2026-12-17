@@ -1,9 +1,6 @@
 ﻿package com.example.homepageproject
 
 import android.annotation.SuppressLint
-import android.graphics.BitmapFactory
-import android.os.Handler
-import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,15 +8,11 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.graphics.toColorInt
 import androidx.recyclerview.widget.RecyclerView
-import java.net.URL
-import java.util.concurrent.Executors
+import com.example.homepageproject.util.AssetImageLoader
 
 class RentalHistoryAdapter(
     private var items: List<RentalHistoryItem>
 ) : RecyclerView.Adapter<RentalHistoryAdapter.HistoryViewHolder>() {
-
-    private val imageExecutor = Executors.newFixedThreadPool(2)
-    private val mainHandler = Handler(Looper.getMainLooper())
 
     class HistoryViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val ivVehicle: ImageView = itemView.findViewById(R.id.ivHistoryVehicle)
@@ -51,38 +44,19 @@ class RentalHistoryAdapter(
         holder.tvStatus.text = item.status
 
         if (item.status.equals("Active", ignoreCase = true)) {
-            holder.tvStatus.setTextColor("#2B5288".toColorInt())
-            holder.tvStatus.setBackgroundColor("#E8EFF8".toColorInt())
+            holder.tvStatus.setTextColor("#2E7D32".toColorInt())
+            holder.tvStatus.setBackgroundColor("#E8F5E9".toColorInt())
         } else {
-            holder.tvStatus.setTextColor("#2E6B3E".toColorInt())
-            holder.tvStatus.setBackgroundColor("#E6F4EA".toColorInt())
+            holder.tvStatus.setTextColor("#6E656C".toColorInt())
+            holder.tvStatus.setBackgroundColor("#EFECE9".toColorInt())
         }
 
-        val rawImage = item.imageKey.trim()
-        holder.ivVehicle.setImageResource(R.drawable.ic_vehicle_mpv)
-        holder.ivVehicle.tag = null
-
-        if (rawImage.startsWith("http", ignoreCase = true)) {
-            holder.ivVehicle.tag = rawImage
-            imageExecutor.execute {
-                val bitmap = runCatching {
-                    URL(rawImage).openStream().use { BitmapFactory.decodeStream(it) }
-                }.getOrNull()
-                if (bitmap != null) {
-                    mainHandler.post {
-                        if (holder.ivVehicle.tag == rawImage) {
-                            holder.ivVehicle.setImageBitmap(bitmap)
-                        }
-                    }
-                }
-            }
-        } else if (rawImage.isNotEmpty()) {
-            val cleanName = rawImage.substringBeforeLast(".").lowercase()
-            val resId = context.resources.getIdentifier(cleanName, "drawable", context.packageName)
-            if (resId != 0) {
-                holder.ivVehicle.setImageResource(resId)
-            }
-        }
+        AssetImageLoader.load(
+            context = context,
+            imageView = holder.ivVehicle,
+            imageUrlOrKey = item.imageKey,
+            modelName = item.modelName
+        )
     }
 
     override fun getItemCount(): Int = items.size

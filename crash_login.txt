@@ -1,0 +1,350 @@
+﻿--------- beginning of main
+12-10 01:37:13.071 E/HBD     ( 7274): h activeNetwork is null 
+12-10 01:37:16.128 E/HBD     ( 7274): h activeNetwork is null 
+12-10 01:37:16.462 E/AppIconSolution( 1479): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:37:16.633 E/SamsungAccount(25138): [FamilyGroupUtil] getCountryCodeListWithRegionMcc - no country code with region mcc
+12-10 01:37:16.637 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - Surface(name=d2b10f4 InputMethod)/@0x520d292 - animation-leash of insets_animation#11258
+12-10 01:37:17.373 E/NativeCustomFrequencyManager( 1107): [NativeCFMS] BpCustomFrequencyManager::acquire()
+12-10 01:37:17.375 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:17.375 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:17.375 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:17.376 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:17.376 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:17.376 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:17.382 E/audio_route( 1090): unable to find path 'set-ach-haptic-playback'
+12-10 01:37:17.489 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:17.489 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:17.489 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:17.628 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:17.629 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:17.629 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:17.629 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:17.629 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:17.629 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:17.747 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:17.747 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:17.747 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:17.785 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:17.786 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:17.786 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:17.786 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:17.786 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:17.787 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:17.894 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:17.894 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:17.894 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:17.903 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:17.903 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:17.903 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:17.911 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:17.911 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:17.911 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:18.024 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:18.025 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:18.026 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:18.551 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Surface(name=e90e734 PopupWindow:8c08b93)/@0xc3bc2ff - animation-leash of window_animation#11273
+12-10 01:37:18.551 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.000 - Surface(name=e90e734 PopupWindow:8c08b93)/@0xc3bc2ff - animation-leash of window_animation#11273
+12-10 01:37:18.567 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.380 - Surface(name=e90e734 PopupWindow:8c08b93)/@0xc3bc2ff - animation-leash of window_animation#11273
+--------- beginning of system
+12-10 01:37:19.042 E/WindowManager( 1479): win=Window{e90e734 u0 PopupWindow:8c08b93 EXITING} destroySurfaces: appStopped=false cleanupOnResume=false win.mWindowRemovalAllowed=true win.mRemoveOnExit=true win.mViewVisibility=0 caller=com.android.server.wm.WindowState.onExitAnimationDone:222 com.android.server.wm.WindowState.onAnimationFinished:161 com.android.server.wm.WindowContainer$$ExternalSyntheticLambda5.onAnimationFinished:26 com.android.server.wm.SurfaceAnimator$$ExternalSyntheticLambda1.run:28 com.android.server.wm.SurfaceAnimator$$ExternalSyntheticLambda0.onAnimationFinished:65 com.android.server.wm.LocalAnimationAdapter$$ExternalSyntheticLambda0.run:10 android.os.Handler.handleCallback:959 
+12-10 01:37:19.050 E/SurfaceFlinger( 1127): alpha changed 0.097 -> 0.000 - Surface(name=e90e734 PopupWindow:8c08b93)/@0xc3bc2ff - animation-leash of window_animation#11274
+12-10 01:37:19.403 E/AppIconSolution( 1479): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:37:19.460 E/SamsungAccount(25138): [FamilyGroupUtil] getCountryCodeListWithRegionMcc - no country code with region mcc
+12-10 01:37:20.149 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:20.150 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:20.150 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:20.150 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:20.150 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:20.150 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:20.269 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:20.269 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:20.269 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:20.517 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 52 : 10000 : 0
+12-10 01:37:20.518 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:20.518 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:20.518 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:20.518 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:20.519 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:20.646 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:20.647 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:20.647 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:20.962 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:20.962 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:20.962 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:20.963 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:20.963 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:20.963 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:21.080 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:21.080 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:21.080 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:21.215 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:21.216 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:21.216 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:21.217 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:21.217 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:21.217 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:21.336 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:21.336 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:21.336 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:21.562 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:21.567 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:21.568 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:21.569 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:21.569 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:21.572 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:21.682 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:21.682 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:21.682 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:21.996 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:22.001 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:22.001 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:22.002 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:22.002 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:22.004 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:22.113 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:22.113 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:22.113 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:22.348 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:22.351 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:22.351 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:22.352 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:22.352 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:22.353 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:22.389 E/BleManager( 5395): Φô¥τëÖΦ┐₧µÄÑτè╢µÇü----2Φ«╛σñçΣ╕ìµö»µîüΦô¥τëÖ, -1Φô¥τëÖµ£¬µëôσ╝Ç, 0µ£¬Φ┐₧µÄÑ, 1 σ╖▓Φ┐₧µÄÑ----:-1
+12-10 01:37:22.465 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:22.465 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:22.465 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:22.778 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:22.779 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:22.779 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:22.784 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:22.784 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:22.784 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:22.897 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:22.897 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:22.897 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:23.018 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:23.019 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:23.019 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:23.021 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:23.021 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:23.023 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:23.137 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:23.137 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:23.137 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:23.327 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:23.328 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:23.329 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:23.331 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:23.331 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:23.331 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:23.445 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:23.446 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:23.446 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:23.874 E/CapabilityUtil<0>( 2415): checkModuleReady: mConfig.isAvailable == false
+12-10 01:37:23.887 E/PhoneRestrictionPolicy( 1479): getEmergencyCall >>false
+12-10 01:37:23.944 E/pageboostd( 3238): Received HALT command code 2
+12-10 01:37:23.957 E/AppIconSolution( 2072): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:37:24.027 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Surface(name=b7c9c20 Toast)/@0x42ca6e4 - animation-leash of window_animation#11299
+12-10 01:37:24.027 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.000 - Surface(name=b7c9c20 Toast)/@0x42ca6e4 - animation-leash of window_animation#11299
+12-10 01:37:24.042 E/pageboostd( 3238): Received HALT command code 2
+12-10 01:37:24.043 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.067 - Surface(name=b7c9c20 Toast)/@0x42ca6e4 - animation-leash of window_animation#11299
+12-10 01:37:24.074 E/GlobalSettingsRepoBase( 2415): globalgcsettings No matched key : separate_vo5g_icon
+12-10 01:37:24.076 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - DimTransitionLayer for Surface(name=ActivityRecord{3781f8f u0 com.example.homepageproject/.auth.OtpActivity t26390})/@0xd566d58#11307
+12-10 01:37:24.076 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - ActivityRecord{3781f8f u0 com.example.homepageproject/.auth.OtpActivity t26390}#11294
+12-10 01:37:24.076 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - ActivityRecord{3781f8f u0 com.example.homepageproject/.auth.OtpActivity t26390}#11294
+12-10 01:37:24.076 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.000 - DimTransitionLayer for Surface(name=ActivityRecord{3781f8f u0 com.example.homepageproject/.auth.OtpActivity t26390})/@0xd566d58#11307
+12-10 01:37:24.110 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.019 - DimTransitionLayer for Surface(name=ActivityRecord{3781f8f u0 com.example.homepageproject/.auth.OtpActivity t26390})/@0xd566d58#11307
+12-10 01:37:24.110 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Surface(name=d2b10f4 InputMethod)/@0x520d292 - animation-leash of insets_animation#11308
+12-10 01:37:24.143 E/SensorManager( 1479): sensor or listener is null
+12-10 01:37:24.158 E/SEC_DRM_PLUGIN_Omafl( 1150): OmaPlugin::onOpenDecryptSession(fd)::Drm2IsDrmFileByExtFd::file is NOT DRM by extension
+12-10 01:37:24.165 E/NotifyService( 5395): notificationTitle:KarFlex
+12-10 01:37:24.165 E/NotifyService( 5395): notificationText:Your KarFlex verification code is 0657. Do not share this code with anyone.
+12-10 01:37:24.166 E/NotifyService( 5395): τè╢µÇüµáÅµö╢σê░µ╢êµü»µÿ» --ID :4821--σåàσ«╣∩╝ÜKarFlex:Your KarFlex verification code is 0657. Do not share this code with anyone.--σîàσÉì∩╝Ücom.example.homepageproject
+12-10 01:37:24.171 E/WindowManager( 1479): win=Window{d2b10f4 u0 InputMethod} destroySurfaces: appStopped=true cleanupOnResume=false win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.WindowManagerService.tryStartExitingAnimation:147 com.android.server.wm.WindowManagerService.relayoutWindowInner:112 com.android.server.wm.WindowManagerService.relayoutWindow:6 com.android.server.wm.Session.relayout:27 android.view.IWindowSession$Stub.onTransact:861 com.android.server.wm.Session.onTransact:1 android.os.Binder.execTransactInternal:1536 
+12-10 01:37:24.190 E/AppIconSolution( 8059): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:37:24.203 E/ActivityThread( 8059): Failed to find provider info for com.samsung.android.systemui.edgelighting.plus.provider
+12-10 01:37:24.221 E/AppIconSolution( 2072): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:37:24.236 E/View    ( 8059): This model doesn't support window blur!
+12-10 01:37:24.238 E/AppIconSolution( 2072): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:37:24.595 E/WindowManager( 1479): win=Window{db93639 u0 com.example.homepageproject/com.example.homepageproject.auth.LoginActivity} destroySurfaces: appStopped=true cleanupOnResume=false win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.ActivityRecord.destroySurfaces:25 com.android.server.wm.ActivityRecord.activityStopped:204 com.android.server.wm.ActivityClientController.activityStopped:95 android.app.IActivityClientController$Stub.onTransact:722 com.android.server.wm.ActivityClientController.onTransact:1 android.os.Binder.execTransactInternal:1541 android.os.Binder.execTransact:1480 
+12-10 01:37:24.707 E/Codec2-ComponentInterface( 1310): We have a failed config
+12-10 01:37:24.990 E/GlobalSettingsRepoBase( 2415): globalgcsettings No matched key : separate_vo5g_icon
+12-10 01:37:25.014 E/GlobalSettingsRepoBase( 2415): globalgcsettings No matched key : separate_vo5g_icon
+12-10 01:37:25.040 E/EPDG -- ( 2311): apnType=ims
+12-10 01:37:25.040 E/EPDG -- ( 2311): apnType=ims, networkType=11
+12-10 01:37:25.040 E/EPDG -- ( 2311): apnType=ims, networkType=11
+12-10 01:37:25.158 E/HBD     ( 7274): h activeNetwork is null 
+12-10 01:37:25.280 E/SamsungAccount(25138): [FamilyGroupUtil] getCountryCodeListWithRegionMcc - no country code with region mcc
+12-10 01:37:25.291 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - Surface(name=d2b10f4 InputMethod)/@0x520d292 - animation-leash of insets_animation#11308
+12-10 01:37:25.723 E/Watchdog( 1479): !@Sync: 1029 heap(MB): 170 / 187 FD: 1557 [2026-12-10 01:37:25.722]
+12-10 01:37:26.134 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:26.136 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:26.136 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:26.137 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:26.137 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:26.137 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:26.253 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:26.253 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:26.253 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:26.483 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:26.483 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:26.483 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:26.484 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:26.484 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:26.484 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:26.603 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:26.603 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:26.604 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:26.755 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:26.756 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:26.757 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:26.757 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:26.757 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:26.758 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:26.823 E/SurfaceFlinger( 1127): alpha changed 0.004 -> 0.000 - Surface(name=b7c9c20 Toast)/@0x42ca6e4 - animation-leash of window_animation#11316
+12-10 01:37:26.875 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:26.875 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:26.875 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:26.915 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:37:26.915 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:26.915 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:26.916 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:26.916 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:26.916 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:26.938 E/TaskPersister( 1479): File error accessing recents directory (directory doesn't exist?).
+12-10 01:37:27.036 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:27.036 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:27.036 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:27.272 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 51 : 10000 : 0
+12-10 01:37:27.275 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:37:27.275 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:37:27.278 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:37:27.278 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:37:27.279 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:37:27.383 E/pageboostd( 3238): Received HALT command code 2
+12-10 01:37:27.389 E/AppIconSolution( 1479): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:37:27.402 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:37:27.402 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:37:27.402 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:37:27.455 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - DimTransitionLayer for Surface(name=ActivityRecord{bfd54ae u0 com.example.homepageproject/.MainActivity t26390})/@0x551491b#11325
+12-10 01:37:27.455 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - ActivityRecord{bfd54ae u0 com.example.homepageproject/.MainActivity t26390}#11317
+12-10 01:37:27.455 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - ActivityRecord{bfd54ae u0 com.example.homepageproject/.MainActivity t26390}#11317
+12-10 01:37:27.455 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.000 - DimTransitionLayer for Surface(name=ActivityRecord{bfd54ae u0 com.example.homepageproject/.MainActivity t26390})/@0x551491b#11325
+12-10 01:37:27.485 E/TransactionExecutor(26501): Failed to execute the transaction: tId:-1974824565 ClientTransaction{
+12-10 01:37:27.485 E/TransactionExecutor(26501): tId:-1974824565   transactionItems=[
+12-10 01:37:27.485 E/TransactionExecutor(26501): tId:-1974824565     LaunchActivityItem{activityToken=android.os.BinderProxy@8eadcc6,intent=Intent { flg=0x10008000 cmp=com.example.homepageproject/.MainActivity (has extras) },ident=201151662,info=ActivityInfo{8b13558 com.example.homepageproject.MainActivity},curConfig={1.0 510mcc10mnc [en_GB] ldltr sw384dp w384dp h832dp 450dpi nrml long hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mStageConfig=undefined mPopOver=off mCompatSandboxScale=-1.0} s.2379 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 themeSeq=0},overrideConfig={1.0 510mcc10mnc [en_GB] ldltr sw384dp w384dp h832dp 450dpi nrml long hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 mStageConfig=undefined mPopOver=off mCompatSandboxScale=-1.0} s.2 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 themeSeq=0},deviceId=0,referrer=com.example.homepageproject,procState=2,state=null,persistentState=null,pendingResults=null,pendingNewIntents=null,sceneTransitionInfo=null,profilerInfo=null,assistToken=android.os.BinderProxy@bea8c35,shareableActivityToken=android.os.BinderProxy@f9408ca,activityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2340), taskFragmentBounds=Rect(0, 0 - 1080, 2340)}}
+12-10 01:37:27.485 E/TransactionExecutor(26501): tId:-1974824565     ResumeActivityItem{mActivityToken=android.os.BinderProxy@8eadcc6,procState=-1,updateProcState=false,isForward=true,shouldSendCompatFakeFocus=false}
+12-10 01:37:27.485 E/TransactionExecutor(26501): tId:-1974824565     Target activity: com.example.homepageproject.MainActivity
+12-10 01:37:27.485 E/TransactionExecutor(26501): tId:-1974824565   ]
+12-10 01:37:27.485 E/TransactionExecutor(26501): tId:-1974824565 }
+--------- beginning of crash
+12-10 01:37:27.486 E/AndroidRuntime(26501): FATAL EXCEPTION: main
+12-10 01:37:27.486 E/AndroidRuntime(26501): Process: com.example.homepageproject, PID: 26501
+12-10 01:37:27.486 E/AndroidRuntime(26501): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.example.homepageproject/com.example.homepageproject.MainActivity}: java.lang.ClassCastException: androidx.core.widget.NestedScrollView cannot be cast to android.widget.LinearLayout
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4454)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4665)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2895)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.os.Looper.loopOnce(Looper.java:257)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.os.Looper.loop(Looper.java:342)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.ActivityThread.main(ActivityThread.java:9614)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at java.lang.reflect.Method.invoke(Native Method)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:619)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)
+12-10 01:37:27.486 E/AndroidRuntime(26501): Caused by: java.lang.ClassCastException: androidx.core.widget.NestedScrollView cannot be cast to android.widget.LinearLayout
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at com.example.homepageproject.MainActivity.onCreate(MainActivity.kt:70)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.Activity.performCreate(Activity.java:9363)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.Activity.performCreate(Activity.java:9332)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1532)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4436)
+12-10 01:37:27.486 E/AndroidRuntime(26501): 	... 13 more
+12-10 01:37:27.488 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.020 - DimTransitionLayer for Surface(name=ActivityRecord{bfd54ae u0 com.example.homepageproject/.MainActivity t26390})/@0x551491b#11325
+12-10 01:37:27.572 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Dim Layer for - Display 0 name="Built-in Screen"#11334
+12-10 01:37:27.597 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26518, err = -1
+12-10 01:37:27.597 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26519, err = -1
+12-10 01:37:27.597 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26501, err = -1
+12-10 01:37:27.597 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26514, err = -1
+12-10 01:37:27.599 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26518, err = -1
+12-10 01:37:27.599 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26519, err = -1
+12-10 01:37:27.599 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26501, err = -1
+12-10 01:37:27.599 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26514, err = -1
+12-10 01:37:27.600 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26518, err = -1
+12-10 01:37:27.600 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26519, err = -1
+12-10 01:37:27.600 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26501, err = -1
+12-10 01:37:27.600 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26514, err = -1
+12-10 01:37:27.600 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26518, err = -1
+12-10 01:37:27.600 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26519, err = -1
+12-10 01:37:27.600 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26501, err = -1
+12-10 01:37:27.600 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 26514, err = -1
+12-10 01:37:27.604 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.021 - Dim Layer for - Display 0 name="Built-in Screen"#11334
+12-10 01:37:27.628 E/AppIconSolution( 2690): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:37:27.628 E/id.app.launcher( 2690): Invalid resource ID 0x00000000.
+12-10 01:37:27.628 E/AppIconSolution( 2690): app icon package doesn't have 'liveicon_from_theme', pkg : com.sec.android.app.clockpackage
+12-10 01:37:27.628 E/AppIconSolution( 2690): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:37:27.661 E/TransitionController( 1479): Collecting Transition (#694) is not collecting. state=2
+12-10 01:37:27.661 E/TransitionController( 1479): android.util.Log$TerribleFailure: Collecting Transition (#694) is not collecting. state=2
+12-10 01:37:27.661 E/TransitionController( 1479): 	at android.util.Log.wtf(Log.java:465)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at android.util.Slog.wtfStack(Slog.java:351)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.TransitionController.getCollectingTransition(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:43)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.WallpaperWindowToken.needRemoteWallpaperAnim(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:12)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.Transition.calculateTargets(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:90)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.Transition.onTransactionReady(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:1135)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.BLASTSyncEngine$SyncGroup.finishNow(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:195)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.BLASTSyncEngine.onSurfacePlacement(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:269)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:459)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:9)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:152)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.wm.WindowSurfacePlacer$Traverser.run(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:14)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at android.os.Handler.handleCallback(Handler.java:959)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at android.os.Looper.loopOnce(Looper.java:257)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at android.os.Looper.loop(Looper.java:342)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-10 01:37:27.661 E/TransitionController( 1479): 	at com.android.server.ServiceThread.run(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:13)
+12-10 01:37:27.662 E/TransitionController( 1479): Collecting Transition (#694) is not collecting. state=2
+12-10 01:37:27.662 E/TransitionController( 1479): android.util.Log$TerribleFailure: Collecting Transition (#694) is not collecting. state=2
+12-10 01:37:27.662 E/TransitionController( 1479): 	at android.util.Log.wtf(Log.java:465)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at android.util.Slog.wtfStack(Slog.java:351)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.TransitionController.getCollectingTransition(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:43)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.DisplayArea.needRemoteWallpaperAnim(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:22)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.Transition.calculateTargets(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:100)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.Transition.onTransactionReady(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:1135)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.BLASTSyncEngine$SyncGroup.finishNow(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:195)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.BLASTSyncEngine.onSurfacePlacement(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:269)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:459)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:9)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:152)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.wm.WindowSurfacePlacer$Traverser.run(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:14)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at android.os.Handler.handleCallback(Handler.java:959)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at android.os.Looper.loopOnce(Looper.java:257)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at android.os.Looper.loop(Looper.java:342)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-10 01:37:27.662 E/TransitionController( 1479): 	at com.android.server.ServiceThread.run(qb/92545559 d2c0245192c64c5351c7d0d8a5a550ff192849d0316cbddbeac0fccad47e911c:13)
+12-10 01:37:27.684 E/IPCThreadState( 1479): Binder transaction failure. id: 17496441, BR_*: 29189, error: -22 (Invalid argument)
+12-10 01:37:27.704 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Surface(name=Task=1)/@0x8017598_transition-leash#11342
+12-10 01:37:27.721 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - Surface(name=Task=1)/@0x8017598_transition-leash#11342
+12-10 01:37:27.729 E/WindowManager( 1479): win=Window{d2b10f4 u0 InputMethod} destroySurfaces: appStopped=true cleanupOnResume=false win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.WindowManagerService.tryStartExitingAnimation:147 com.android.server.wm.WindowManagerService.relayoutWindowInner:112 com.android.server.wm.WindowManagerService.relayoutWindow:6 com.android.server.wm.Session.relayout:27 android.view.IWindowSession$Stub.onTransact:861 com.android.server.wm.Session.onTransact:1 android.os.Binder.execTransactInternal:1536 
+12-10 01:37:27.744 E/IPCThreadState( 7274): Binder transaction failure. id: 17496837, BR_*: 29189, error: -22 (Invalid argument)
+12-10 01:37:27.771 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Surface(name=d2b10f4 InputMethod)/@0x520d292 - animation-leash of insets_animation#11345
+12-10 01:37:27.871 E/SurfaceComposerClient( 2690): SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.002559, clamping
+12-10 01:37:27.887 E/SurfaceFlinger( 1127): alpha changed 0.074 -> 0.000 - Surface(name=Task=26390)/@0xd9fec57_transition-leash#11343
+12-10 01:37:27.887 E/SurfaceComposerClient( 2690): SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.036060, clamping
+12-10 01:37:27.904 E/SurfaceComposerClient( 2690): SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.048596, clamping
+12-10 01:37:27.921 E/SurfaceComposerClient( 2690): SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.047921, clamping
+12-10 01:37:27.937 E/SurfaceComposerClient( 2690): SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.038588, clamping
+12-10 01:37:27.954 E/SurfaceComposerClient( 2690): SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.021871, clamping
+12-10 01:37:27.971 E/SurfaceComposerClient( 2690): SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.001287, clamping
+12-10 01:37:28.021 E/BpTransactionCompletedListener( 1127): Failed to transact (-32)
+12-10 01:37:28.153 E/SurfaceFlinger( 1127): alpha changed 0.001 -> 0.000 - Dim Layer for - Display 0 name="Built-in Screen"#11334
+12-10 01:37:28.170 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.043 - Dim Layer for - Display 0 name="Built-in Screen"#11334
+12-10 01:37:28.183 E/HBD     ( 7274): h activeNetwork is null 
+12-10 01:37:30.429 E/audio_route( 1090): unable to find path 'set-ach-haptic-playback'
+12-10 01:37:30.444 E/NativeCustomFrequencyManager( 1107): [NativeCFMS] BpCustomFrequencyManager::release()
+12-10 01:37:30.908 E/TaskPersister( 1479): File error accessing recents directory (directory doesn't exist?).
+12-10 01:37:31.220 E/HBD     ( 7274): h activeNetwork is null 

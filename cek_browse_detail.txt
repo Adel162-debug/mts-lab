@@ -1,0 +1,640 @@
+﻿=== MainActivity.kt ===
+package com.example.homepageproject
+
+import androidx.core.widget.NestedScrollView
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.homepageproject.adapter.RentalAdapter
+import com.example.homepageproject.adapter.VehicleAdapter
+import com.example.homepageproject.model.Rental
+import com.example.homepageproject.model.Vehicle
+import java.text.NumberFormat
+import java.util.Locale
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var rvMyRental: RecyclerView
+    private lateinit var rvBrowseVehicle: RecyclerView
+    private lateinit var tvEmptyMyRental: TextView
+    private lateinit var tvCarCount: TextView
+    private lateinit var tvUserAvatar: TextView
+    private lateinit var vehicleAdapter: VehicleAdapter
+    private lateinit var rentalAdapter: RentalAdapter
+
+    private lateinit var layoutMainContent: NestedScrollView
+    private lateinit var fragmentContainer: FrameLayout
+    private lateinit var layoutBrowseSection: LinearLayout
+    private lateinit var layoutMyRentalSection: LinearLayout
+
+    private lateinit var btnFilterAll: Button
+    private lateinit var btnFilterAuto: Button
+    private lateinit var btnFilterManual: Button
+
+    private var selectedTransmission = "ALL"
+    private var searchQuery = ""
+    private var currentTab = BottomNavHelper.Tab.BROWSE
+
+    private lateinit var dbHelper: KarflexDatabaseHelper
+    private var vehicles: MutableList<Vehicle> = mutableListOf()
+    private var rentals: MutableList<Rental> = mutableListOf()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_main)
+
+        val rootView = findViewById<View>(R.id.main)
+        ViewCompat.setOnApplyWindowInsetsListener(rootView) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        dbHelper = KarflexDatabaseHelper(this)
+
+        layoutMainContent = findViewById(R.id.layoutMainContent)
+        fragmentContainer = findViewById(R.id.fragmentContainer)
+        layoutBrowseSection = findViewById(R.id.layoutBrowseSection)
+        layoutMyRentalSection = findViewById(R.id.layoutMyRentalSection)
+
+        rvMyRental = findViewById(R.id.rvMyRental)
+        rvBrowseVehicle = findViewById(R.id.rvBrowseVehicle)
+        tvEmptyMyRental = findViewById(R.id.tvEmptyMyRental)
+        tvCarCount = findViewById(R.id.tvCarCount)
+        tvUserAvatar = findViewById(R.id.tvUserAvatar)
+
+        btnFilterAll = findViewById(R.id.btnFilterAll)
+        btnFilterAuto = findViewById(R.id.btnFilterAuto)
+        btnFilterManual = findViewById(R.id.btnFilterManual)
+        val etSearchVehicle = findViewById<EditText>(R.id.etSearchVehicle)
+
+        rvMyRental.layoutManager = LinearLayoutManager(this)
+        rvBrowseVehicle.layoutManager = LinearLayoutManager(this)
+
+        vehicleAdapter = VehicleAdapter(
+            context = this,
+            vehicleList = mutableListOf(),
+            onVehicleClick = { selectedVehicle ->
+                val intent = Intent(this, VehicleDetailActivity::class.java)
+                intent.putExtra("VEHICLE_ID", selectedVehicle.vehicleId)
+                startActivity(intent)
+            },
+            onRentClick = { selectedVehicle ->
+                addVehicleToMyRental(selectedVehicle)
+            }
+        )
+        rvBrowseVehicle.adapter = vehicleAdapter
+
+        btnFilterAll.setOnClickListener {
+            selectedTransmission = "ALL"
+            updateFilterButtons(btnFilterAll)
+            applyFilter()
+        }
+        btnFilterAuto.setOnClickListener {
+            selectedTransmission = "Automatic"
+            updateFilterButtons(btnFilterAuto)
+            applyFilter()
+        }
+        btnFilterManual.setOnClickListener {
+            selectedTransmission = "Manual"
+            updateFilterButtons(btnFilterManual)
+            applyFilter()
+        }
+
+        etSearchVehicle.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                searchQuery = s.toString().trim()
+                applyFilter()
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        bindUserAvatar()
+        refreshAllData()
+
+        val initialTab = parseTabFromIntent(intent)
+        switchTab(initialTab)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        bindUserAvatar()
+        refreshAllData()
+        switchTab(parseTabFromIntent(intent))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        bindUserAvatar()
+        refreshAllData()
+        BottomNavHelper.setup(this, findViewById(R.id.main), currentTab)
+    }
+
+    private fun parseTabFromIntent(intent: Intent?): BottomNavHelper.Tab {
+        return when (intent?.getStringExtra("open_tab")?.uppercase(Locale.ROOT)) {
+            "PROFILE" -> BottomNavHelper.Tab.PROFILE
+            "MY_RENTAL" -> BottomNavHelper.Tab.MY_RENTAL
+            else -> BottomNavHelper.Tab.BROWSE
+        }
+    }
+
+    fun switchTab(tab: BottomNavHelper.Tab) {
+        currentTab = tab
+        when (tab) {
+            BottomNavHelper.Tab.BROWSE -> {
+                fragmentContainer.visibility = View.GONE
+                layoutMainContent.visibility = View.VISIBLE
+                layoutBrowseSection.visibility = View.VISIBLE
+                layoutMyRentalSection.visibility = View.GONE
+                loadVehiclesFromDb()
+                applyFilter()
+            }
+
+            BottomNavHelper.Tab.MY_RENTAL -> {
+                fragmentContainer.visibility = View.GONE
+                layoutMainContent.visibility = View.VISIBLE
+                layoutBrowseSection.visibility = View.GONE
+                layoutMyRentalSection.visibility = View.VISIBLE
+                loadRentalsFromDb()
+            }
+
+            BottomNavHelper.Tab.PROFILE -> {
+                layoutMainContent.visibility = View.GONE
+                fragmentContainer.visibility = View.VISIBLE
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragmentContainer, ProfileFragment())
+                    .commitAllowingStateLoss()
+            }
+        }
+        BottomNavHelper.setup(this, findViewById(R.id.main), currentTab)
+    }
+
+    private fun bindUserAvatar() {
+        val prefs = getSharedPreferences("karflex_prefs", Context.MODE_PRIVATE)
+        val username = prefs.getString("username", "").orEmpty().trim()
+        val initial = username.firstOrNull()?.uppercaseChar()?.toString() ?: "K"
+        tvUserAvatar.text = initial
+    }
+
+    private fun refreshAllData() {
+        loadVehiclesFromDb()
+        applyFilter()
+        loadRentalsFromDb()
+    }
+
+    private fun loadVehiclesFromDb() {
+        val dbVehicles = dbHelper.getAllVehicles()
+        vehicles = dbVehicles.map { record ->
+            Vehicle(
+                vehicleId = record.vehicleId,
+                modelName = record.modelName,
+                brand = record.brand,
+                transmission = record.transmission,
+                pricePerDay = record.pricePerDay,
+                imageUrl = record.image.orEmpty(),
+                isRented = record.isRented
+            )
+        }.toMutableList()
+    }
+
+    private fun loadRentalsFromDb() {
+        val prefs = getSharedPreferences("karflex_prefs", Context.MODE_PRIVATE)
+        val userId = prefs.getInt("user_id", 1)
+
+        val priceMap = vehicles.associateBy({ it.vehicleId }, { it.pricePerDay })
+        val dbRentals = dbHelper.getRentalHistoryByUser(userId)
+
+        rentals = dbRentals.map { record ->
+            val unitPrice = priceMap[record.vehicleId]
+                ?: dbHelper.getVehicleById(record.vehicleId)?.pricePerDay
+                ?: 0
+            Rental(
+                id = record.rentalId,
+                vehicleName = record.modelName,
+                brand = record.brand,
+                rentalDate = record.startDate,
+                durationDays = record.duration,
+                totalPrice = unitPrice * record.duration,
+                status = record.status,
+                imageUrl = record.image.orEmpty()
+            )
+        }.toMutableList()
+
+        if (!::rentalAdapter.isInitialized) {
+            rentalAdapter = RentalAdapter(this, rentals)
+            rvMyRental.adapter = rentalAdapter
+        } else {
+            rentalAdapter.updateData(rentals)
+        }
+
+        if (rentals.isEmpty()) {
+            tvEmptyMyRental.visibility = View.VISIBLE
+            rvMyRental.visibility = View.GONE
+        } else {
+            tvEmptyMyRental.visibility = View.GONE
+            rvMyRental.visibility = View.VISIBLE
+        }
+    }
+
+    private fun updateFilterButtons(activeBtn: Button) {
+        val buttons = listOf(btnFilterAll, btnFilterAuto, btnFilterManual)
+        for (btn in buttons) {
+            if (btn == activeBtn) {
+                btn.setBackgroundColor(Color.parseColor("#6B1D2F"))
+                btn.setTextColor(Color.WHITE)
+            } else {
+                btn.setBackgroundColor(Color.WHITE)
+                btn.setTextColor(Color.parseColor("#5C534E"))
+            }
+        }
+    }
+
+    private fun applyFilter() {
+        val filtered = vehicles.filter { vehicle ->
+            val matchTrans = selectedTransmission == "ALL" ||
+                    vehicle.transmission.equals(selectedTransmission, ignoreCase = true)
+            val matchQuery = searchQuery.isEmpty() ||
+                    vehicle.modelName.contains(searchQuery, ignoreCase = true) ||
+                    vehicle.brand.contains(searchQuery, ignoreCase = true)
+            matchTrans && matchQuery
+        }
+        if (::vehicleAdapter.isInitialized) {
+            vehicleAdapter.updateData(filtered)
+        }
+        tvCarCount.text = "${filtered.size} cars"
+    }
+
+    private fun addVehicleToMyRental(vehicle: Vehicle) {
+        val prefs = getSharedPreferences("karflex_prefs", Context.MODE_PRIVATE)
+        val userId = prefs.getInt("user_id", 1)
+
+        val insertedId = dbHelper.createRental(
+            vehicleId = vehicle.vehicleId,
+            userId = userId,
+            duration = 1
+        )
+
+        if (insertedId != -1L) {
+            refreshAllData()
+            val formattedPrice = NumberFormat.getCurrencyInstance(Locale("id", "ID")).apply {
+                maximumFractionDigits = 0
+            }.format(vehicle.pricePerDay)
+            Toast.makeText(
+                this,
+                "${vehicle.brand} ${vehicle.modelName} ($formattedPrice/day) ditambahkan ke My Rental!",
+                Toast.LENGTH_SHORT
+            ).show()
+        } else {
+            Toast.makeText(
+                this,
+                "Gagal menyimpan rental ke database",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+}
+
+=== VehicleAdapter.kt ===
+package com.example.homepageproject.adapter
+
+import android.content.Context
+import android.graphics.Color
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.cardview.widget.CardView
+import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.example.homepageproject.R
+import com.example.homepageproject.model.Vehicle
+import java.text.NumberFormat
+import java.util.Locale
+
+class VehicleAdapter(
+    private val context: Context,
+    private var vehicleList: List<Vehicle>,
+    private val onVehicleClick: (Vehicle) -> Unit = {},
+    private val onRentClick: (Vehicle) -> Unit = {}
+) : RecyclerView.Adapter<VehicleAdapter.ViewHolder>() {
+
+    class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val cardVehicle: CardView = itemView.findViewById(R.id.cvCardVehicle)
+        val ivVehicleImg: ImageView = itemView.findViewById(R.id.ivVehicleImg)
+        val tvStatusBadge: TextView = itemView.findViewById(R.id.tvStatusBadge)
+        val tvBrand: TextView = itemView.findViewById(R.id.tvBrand)
+        val tvModelName: TextView = itemView.findViewById(R.id.tvModelName)
+        val tvTransmission: TextView = itemView.findViewById(R.id.tvTransmission)
+        val tvPrice: TextView = itemView.findViewById(R.id.tvPrice)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val view = LayoutInflater.from(context).inflate(R.layout.item_vehicle, parent, false)
+        return ViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val v = vehicleList[position]
+
+        holder.tvBrand.text = v.brand
+        holder.tvModelName.text = v.modelName
+        holder.tvTransmission.text = v.transmission
+
+        val formatRupiah = NumberFormat.getCurrencyInstance(Locale("id", "ID")).apply {
+            maximumFractionDigits = 0
+        }
+        holder.tvPrice.text = formatRupiah.format(v.pricePerDay)
+
+        val imageResId = if (v.imageUrl.isNotEmpty() && !v.imageUrl.startsWith("http")) {
+            context.resources.getIdentifier(v.imageUrl, "drawable", context.packageName)
+        } else {
+            0
+        }
+
+        Glide.with(context)
+            .load(if (imageResId != 0) imageResId else v.imageUrl.ifEmpty { R.mipmap.ic_launcher })
+            .placeholder(R.mipmap.ic_launcher)
+            .error(R.mipmap.ic_launcher)
+            .into(holder.ivVehicleImg)
+
+        if (v.isRented) {
+            holder.tvStatusBadge.text = "• Rented Out"
+            holder.tvStatusBadge.setTextColor(Color.parseColor("#B71C1C"))
+            holder.cardVehicle.setCardBackgroundColor(Color.parseColor("#FFCDD2"))
+        } else {
+            holder.tvStatusBadge.text = "• Available"
+            holder.tvStatusBadge.setTextColor(Color.parseColor("#6B1D2F"))
+            holder.cardVehicle.setCardBackgroundColor(Color.parseColor("#FAF7F2"))
+        }
+
+        holder.itemView.setOnClickListener {
+            onVehicleClick(v)
+        }
+        holder.cardVehicle.setOnLongClickListener {
+            onRentClick(v)
+            true
+        }
+    }
+
+    override fun getItemCount(): Int = vehicleList.size
+
+    fun updateData(newList: List<Vehicle>) {
+        vehicleList = newList
+        notifyDataSetChanged()
+    }
+}
+
+=== VehicleDetailActivity.kt ===
+package com.example.homepageproject
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.View
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
+import androidx.core.graphics.toColorInt
+import java.net.URL
+import java.text.NumberFormat
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.concurrent.Executors
+
+class VehicleDetailActivity : AppCompatActivity() {
+
+    private lateinit var dbHelper: KarflexDatabaseHelper
+    private val imageExecutor = Executors.newSingleThreadExecutor()
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private var pricePerDay: Int = 0
+    private var isUpdatingDurationText: Boolean = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_vehicle_detail)
+
+        dbHelper = KarflexDatabaseHelper(this)
+
+        val toolbar = findViewById<Toolbar>(R.id.toolbarVehicleDetail)
+        setSupportActionBar(toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDisplayShowTitleEnabled(false)
+        toolbar.setNavigationOnClickListener { finish() }
+
+        val ivVehicle = findViewById<ImageView>(R.id.ivDetailVehicle)
+        val tvBrandType = findViewById<TextView>(R.id.tvDetailBrandType)
+        val tvAvailability = findViewById<TextView>(R.id.tvDetailAvailability)
+        val tvModelName = findViewById<TextView>(R.id.tvDetailModelName)
+        val tvPrice = findViewById<TextView>(R.id.tvDetailPrice)
+        val tvTransmission = findViewById<TextView>(R.id.tvDetailTransmission)
+        val tvCapacity = findViewById<TextView>(R.id.tvDetailCapacity)
+        val tvType = findViewById<TextView>(R.id.tvDetailType)
+        val tvDescription = findViewById<TextView>(R.id.tvDetailDescription)
+        val tvRentedOutNotice = findViewById<TextView>(R.id.tvRentedOutNotice)
+        val layoutRentForm = findViewById<LinearLayout>(R.id.layoutRentForm)
+        val btnDecreaseDuration = findViewById<TextView>(R.id.btnDecreaseDuration)
+        val etRentalDuration = findViewById<EditText>(R.id.etRentalDuration)
+        val btnIncreaseDuration = findViewById<TextView>(R.id.btnIncreaseDuration)
+        val tvTotalLabel = findViewById<TextView>(R.id.tvTotalLabel)
+        val tvTotalPrice = findViewById<TextView>(R.id.tvTotalPrice)
+        val btnRentVehicle = findViewById<FrameLayout>(R.id.btnRentVehicle)
+
+        val rawVehicleId = intent.getIntExtra("vehicle_id", -1)
+        val vehicle = if (rawVehicleId != -1) dbHelper.getVehicleById(rawVehicleId) else null
+        val targetVehicleId = vehicle?.vehicleId ?: if (rawVehicleId != -1) rawVehicleId else 1
+
+        val modelName = vehicle?.modelName ?: intent.getStringExtra("model_name").orEmpty().ifEmpty { "Avanza Veloz" }
+        val brand = vehicle?.brand ?: intent.getStringExtra("brand").orEmpty().ifEmpty { "TOYOTA" }
+        val type = vehicle?.type ?: intent.getStringExtra("type").orEmpty().ifEmpty { "MPV" }
+        val transmission = vehicle?.transmission ?: intent.getStringExtra("transmission").orEmpty().ifEmpty { "Automatic" }
+        pricePerDay = vehicle?.pricePerDay ?: intent.getIntExtra("price_per_day", 350000)
+        val description = vehicle?.description ?: intent.getStringExtra("description").orEmpty().ifEmpty {
+            "Room for everyone. Ready for anything. The Toyota Avanza Veloz brings comfort, smooth handling, and plenty of space to every journey â€” from city errands to weekend escapes."
+        }
+        val imageKey = vehicle?.image ?: intent.getStringExtra("image").orEmpty()
+        val isRented = vehicle?.isRented ?: intent.getBooleanExtra("is_rented", false)
+
+        val capacityText = intent.getStringExtra("capacity").orEmpty().ifEmpty {
+            when (type.uppercase(Locale.US)) {
+                "SUV", "MPV" -> "7 seats"
+                "HATCHBACK", "SEDAN" -> "5 seats"
+                else -> "5â€“7 seats"
+            }
+        }
+
+        tvBrandType.text = "${brand.uppercase(Locale.US)} / ${type.uppercase(Locale.US)}"
+        tvModelName.text = modelName
+        tvPrice.text = formatRupiah(pricePerDay)
+        tvTransmission.text = transmission
+        tvCapacity.text = capacityText
+        tvType.text = type
+        tvDescription.text = description
+
+        if (isRented) {
+            tvAvailability.text = "â€¢ Unavailable"
+            tvAvailability.setTextColor("#6E656C".toColorInt())
+            tvRentedOutNotice.visibility = View.VISIBLE
+            layoutRentForm.visibility = View.GONE
+        } else {
+            tvAvailability.text = "â€¢ Available"
+            tvAvailability.setTextColor("#781D32".toColorInt())
+            tvRentedOutNotice.visibility = View.GONE
+            layoutRentForm.visibility = View.VISIBLE
+        }
+
+        val defaultDrawableRes = resources.getIdentifier("avanza", "drawable", packageName).let {
+            if (it != 0) it else R.drawable.ic_vehicle_mpv
+        }
+        ivVehicle.setImageResource(defaultDrawableRes)
+
+        if (imageKey.startsWith("http", ignoreCase = true)) {
+            imageExecutor.execute {
+                val bitmap = runCatching {
+                    URL(imageKey).openStream().use { BitmapFactory.decodeStream(it) }
+                }.getOrNull()
+                if (bitmap != null) {
+                    mainHandler.post { ivVehicle.setImageBitmap(bitmap) }
+                }
+            }
+        } else if (imageKey.isNotEmpty()) {
+            val cleanName = imageKey.substringBeforeLast(".").lowercase()
+            val resId = resources.getIdentifier(cleanName, "drawable", packageName)
+            if (resId != 0) {
+                ivVehicle.setImageResource(resId)
+            }
+        }
+
+        fun getCurrentDuration(): Int {
+            return etRentalDuration.text.toString().trim().toIntOrNull()?.coerceAtLeast(1) ?: 1
+        }
+
+        fun updateTotalSummary(days: Int) {
+            val dayWord = if (days == 1) "day" else "days"
+            tvTotalLabel.text = "Total for $days $dayWord"
+            tvTotalPrice.text = formatRupiah(pricePerDay * days)
+        }
+
+        val initialDuration = getCurrentDuration()
+        updateTotalSummary(initialDuration)
+
+        btnDecreaseDuration.setOnClickListener {
+            val nextDays = (getCurrentDuration() - 1).coerceAtLeast(1)
+            isUpdatingDurationText = true
+            etRentalDuration.setText(nextDays.toString())
+            etRentalDuration.setSelection(etRentalDuration.text.length)
+            isUpdatingDurationText = false
+            updateTotalSummary(nextDays)
+        }
+
+        btnIncreaseDuration.setOnClickListener {
+            val nextDays = (getCurrentDuration() + 1).coerceAtMost(365)
+            isUpdatingDurationText = true
+            etRentalDuration.setText(nextDays.toString())
+            etRentalDuration.setSelection(etRentalDuration.text.length)
+            isUpdatingDurationText = false
+            updateTotalSummary(nextDays)
+        }
+
+        etRentalDuration.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                if (isUpdatingDurationText) return
+                val parsed = s?.toString()?.trim()?.toIntOrNull()
+                if (parsed != null && parsed > 0) {
+                    updateTotalSummary(parsed)
+                } else {
+                    updateTotalSummary(1)
+                }
+            }
+
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+
+        btnRentVehicle.setOnClickListener {
+            val prefs = getSharedPreferences("karflex_prefs", Context.MODE_PRIVATE)
+            val userId = prefs.getInt("user_id", -1)
+            val duration = etRentalDuration.text.toString().trim().toIntOrNull() ?: 0
+            val startDate = intent.getStringExtra("start_date").orEmpty().ifEmpty {
+                SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+            }
+
+            if (userId == -1) {
+                Toast.makeText(this, "Please log in first.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if (targetVehicleId <= 0) {
+                Toast.makeText(this, "Invalid vehicle data.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if (duration <= 0) {
+                Toast.makeText(this, "Duration must be at least 1 day.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val insertedId = dbHelper.createRental(targetVehicleId, userId, duration, startDate)
+            if (insertedId != -1L) {
+                Toast.makeText(this, "Vehicle rented successfully!", Toast.LENGTH_SHORT).show()
+                finish()
+            } else {
+                Toast.makeText(this, "Failed to create rental.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        imageExecutor.shutdown()
+    }
+
+    private fun formatRupiah(amount: Int): String {
+        val formatter = NumberFormat.getNumberInstance(Locale("id", "ID"))
+        return "Rp ${formatter.format(amount)}"
+    }
+}
+
+
+=== model\Vehicle.kt ===
+package com.example.homepageproject.model
+
+data class Vehicle(
+    val vehicleId: Int,
+    val modelName: String,
+    val brand: String,
+    val transmission: String,
+    val pricePerDay: Int,
+    val imageUrl: String,
+    var isRented: Boolean
+)
+

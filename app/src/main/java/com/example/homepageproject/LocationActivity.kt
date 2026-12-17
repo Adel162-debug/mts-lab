@@ -40,9 +40,17 @@ class LocationActivity : AppCompatActivity(), OnMapReadyCallback {
         tvLatitudeValue.text = storeLatitude.toString()
         tvLongitudeValue.text = storeLongitude.toString()
 
-        val mapFragment = supportFragmentManager
-            .findFragmentById(R.id.mapFragment) as? SupportMapFragment
-        mapFragment?.getMapAsync(this)
+        runCatching {
+            val mapFragment = supportFragmentManager
+                .findFragmentById(R.id.mapFragment) as? SupportMapFragment
+            mapFragment?.getMapAsync(this)
+        }.onFailure {
+            Toast.makeText(
+                this,
+                "Peta belum dapat dimuat, gunakan tombol Open in Google Maps.",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
 
         btnOpenGoogleMaps.setOnClickListener {
             openExternalGoogleMaps()
@@ -50,13 +58,15 @@ class LocationActivity : AppCompatActivity(), OnMapReadyCallback {
     }
 
     override fun onMapReady(googleMap: GoogleMap) {
-        val karflexLocation = LatLng(storeLatitude, storeLongitude)
-        googleMap.addMarker(
-            MarkerOptions()
-                .position(karflexLocation)
-                .title(storeTitle)
-        )?.showInfoWindow()
-        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(karflexLocation, 16f))
+        runCatching {
+            val karflexLocation = LatLng(storeLatitude, storeLongitude)
+            googleMap.addMarker(
+                MarkerOptions()
+                    .position(karflexLocation)
+                    .title(storeTitle)
+            )?.showInfoWindow()
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(karflexLocation, 16f))
+        }
     }
 
     private fun openExternalGoogleMaps() {

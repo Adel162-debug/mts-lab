@@ -53,26 +53,47 @@ object BottomNavHelper {
         }
 
         navBrowse?.setOnClickListener {
-            if (activeTab == Tab.BROWSE) return@setOnClickListener
-            val intent = Intent(activity, MainActivity::class.java).apply {
-                putExtra("open_tab", "BROWSE")
-                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            if (activeTab == Tab.BROWSE) {
+                if (activity is MainActivity) {
+                    activity.switchTab(Tab.BROWSE)
+                }
+                return@setOnClickListener
             }
-            activity.startActivity(intent)
+            if (activity is MainActivity) {
+                activity.switchTab(Tab.BROWSE)
+            } else {
+                val intent = Intent(activity, MainActivity::class.java).apply {
+                    putExtra("open_tab", "BROWSE")
+                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                }
+                activity.startActivity(intent)
+            }
         }
 
         navMyRental?.setOnClickListener {
             if (activeTab == Tab.MY_RENTAL) return@setOnClickListener
-            activity.startActivity(Intent(activity, RentalHistoryActivity::class.java))
+            if (activity is MainActivity) {
+                activity.switchTab(Tab.MY_RENTAL)
+            } else {
+                val intent = Intent(activity, MainActivity::class.java).apply {
+                    putExtra("open_tab", "MY_RENTAL")
+                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                }
+                activity.startActivity(intent)
+            }
         }
 
         navProfile?.setOnClickListener {
             if (activeTab == Tab.PROFILE) return@setOnClickListener
-            val intent = Intent(activity, MainActivity::class.java).apply {
-                putExtra("open_tab", "PROFILE")
-                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            if (activity is MainActivity) {
+                activity.switchTab(Tab.PROFILE)
+            } else {
+                val intent = Intent(activity, MainActivity::class.java).apply {
+                    putExtra("open_tab", "PROFILE")
+                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                }
+                activity.startActivity(intent)
             }
-            activity.startActivity(intent)
         }
     }
 

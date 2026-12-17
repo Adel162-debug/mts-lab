@@ -1,0 +1,346 @@
+﻿--------- beginning of main
+12-10 01:54:22.170 E/AppIconSolution( 1479): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:54:22.219 E/SamsungAccount(30455): [FamilyGroupUtil] getCountryCodeListWithRegionMcc - no country code with region mcc
+12-10 01:54:22.246 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - Surface(name=d2b10f4 InputMethod)/@0x520d292 - animation-leash of insets_animation#12483
+12-10 01:54:22.443 E/NotifyService( 5395): notificationTitle:Data warning
+12-10 01:54:22.443 E/NotifyService( 5395): notificationText:You've used 2.99 GB of data
+12-10 01:54:22.443 E/NotifyService( 5395): τè╢µÇüµáÅµö╢σê░µ╢êµü»µÿ» --ID :34--σåàσ«╣∩╝ÜData warning:You've used 2.99 GB of data--σîàσÉì∩╝Üandroid
+12-10 01:54:23.965 E/BleManager( 5395): Φô¥τëÖΦ┐₧µÄÑτè╢µÇü----2Φ«╛σñçΣ╕ìµö»µîüΦô¥τëÖ, -1Φô¥τëÖµ£¬µëôσ╝Ç, 0µ£¬Φ┐₧µÄÑ, 1 σ╖▓Φ┐₧µÄÑ----:-1
+12-10 01:54:24.757 E/NativeCustomFrequencyManager( 1107): [NativeCFMS] BpCustomFrequencyManager::acquire()
+12-10 01:54:24.761 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:24.761 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:24.762 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:24.762 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:24.762 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:24.763 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:24.776 E/audio_route( 1090): unable to find path 'set-ach-haptic-playback'
+12-10 01:54:24.880 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:24.881 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:24.881 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:24.991 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:24.991 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:24.991 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:24.992 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:24.992 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:24.992 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:25.112 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:25.112 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:25.112 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:25.154 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:25.155 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:25.155 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:25.183 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:25.183 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:25.183 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:25.271 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:25.271 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:25.271 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:25.276 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:25.276 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:25.276 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:25.282 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:25.282 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:25.282 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:25.396 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:25.396 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:25.396 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:26.693 E/AppIconSolution( 1479): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:54:26.782 E/SamsungAccount(30455): [FamilyGroupUtil] getCountryCodeListWithRegionMcc - no country code with region mcc
+12-10 01:54:27.020 E/NotifyService( 5395): notificationTitle:Data warning
+12-10 01:54:27.020 E/NotifyService( 5395): notificationText:You've used 2.99 GB of data
+12-10 01:54:27.020 E/NotifyService( 5395): τè╢µÇüµáÅµö╢σê░µ╢êµü»µÿ» --ID :34--σåàσ«╣∩╝ÜData warning:You've used 2.99 GB of data--σîàσÉì∩╝Üandroid
+12-10 01:54:27.237 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:27.237 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:27.237 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:27.238 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:27.238 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:27.238 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:27.357 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:27.357 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:27.357 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+--------- beginning of system
+12-10 01:54:27.477 E/Watchdog( 1479): !@Sync: 1056 heap(MB): 180 / 188 FD: 1586 [2026-12-10 01:54:27.477]
+12-10 01:54:27.491 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:27.491 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:27.491 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:27.492 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:27.492 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:27.492 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:27.610 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:27.610 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:27.610 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:27.948 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:27.948 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:27.948 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:27.950 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:27.950 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:27.950 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:28.065 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:28.065 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:28.065 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:28.338 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:28.339 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:28.339 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:28.339 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:28.340 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:28.340 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:28.457 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:28.457 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:28.457 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:28.779 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:28.779 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:28.779 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:28.780 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:28.780 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:28.780 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:28.899 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:28.899 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:28.899 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:29.037 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:29.038 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:29.038 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:29.042 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:29.042 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:29.042 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:29.156 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:29.156 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:29.156 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:29.226 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:29.226 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:29.226 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:29.226 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:29.226 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:29.226 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:29.346 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:29.346 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:29.346 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:29.441 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:29.441 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:29.441 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:29.442 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:29.442 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:29.442 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:29.561 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:29.561 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:29.562 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:30.100 E/CapabilityUtil<0>( 2415): checkModuleReady: mConfig.isAvailable == false
+12-10 01:54:30.107 E/PhoneRestrictionPolicy( 1479): getEmergencyCall >>false
+12-10 01:54:30.148 E/AppIconSolution( 2072): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:54:30.153 E/pageboostd( 3238): Received HALT command code 2
+12-10 01:54:30.219 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Surface(name=643f37f Toast)/@0x4a33013 - animation-leash of window_animation#12510
+12-10 01:54:30.219 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.000 - Surface(name=643f37f Toast)/@0x4a33013 - animation-leash of window_animation#12510
+12-10 01:54:30.235 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.067 - Surface(name=643f37f Toast)/@0x4a33013 - animation-leash of window_animation#12510
+12-10 01:54:30.242 E/pageboostd( 3238): Received HALT command code 2
+12-10 01:54:30.285 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - DimTransitionLayer for Surface(name=ActivityRecord{8269908 u0 com.example.homepageproject/.auth.OtpActivity t26397})/@0x214d020#12519
+12-10 01:54:30.285 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - ActivityRecord{8269908 u0 com.example.homepageproject/.auth.OtpActivity t26397}#12506
+12-10 01:54:30.285 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - ActivityRecord{8269908 u0 com.example.homepageproject/.auth.OtpActivity t26397}#12506
+12-10 01:54:30.285 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.000 - DimTransitionLayer for Surface(name=ActivityRecord{8269908 u0 com.example.homepageproject/.auth.OtpActivity t26397})/@0x214d020#12519
+12-10 01:54:30.318 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.019 - DimTransitionLayer for Surface(name=ActivityRecord{8269908 u0 com.example.homepageproject/.auth.OtpActivity t26397})/@0x214d020#12519
+12-10 01:54:30.318 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Surface(name=d2b10f4 InputMethod)/@0x520d292 - animation-leash of insets_animation#12520
+12-10 01:54:30.359 E/SensorManager( 1479): sensor or listener is null
+12-10 01:54:30.378 E/NotifyService( 5395): notificationTitle:KarFlex
+12-10 01:54:30.378 E/NotifyService( 5395): notificationText:Your KarFlex verification code is 8729. Do not share this code with anyone.
+12-10 01:54:30.378 E/NotifyService( 5395): τè╢µÇüµáÅµö╢σê░µ╢êµü»µÿ» --ID :4821--σåàσ«╣∩╝ÜKarFlex:Your KarFlex verification code is 8729. Do not share this code with anyone.--σîàσÉì∩╝Ücom.example.homepageproject
+12-10 01:54:30.379 E/SEC_DRM_PLUGIN_Omafl( 1150): OmaPlugin::onOpenDecryptSession(fd)::Drm2IsDrmFileByExtFd::file is NOT DRM by extension
+12-10 01:54:30.428 E/WindowManager( 1479): win=Window{d2b10f4 u0 InputMethod} destroySurfaces: appStopped=true cleanupOnResume=false win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.WindowManagerService.tryStartExitingAnimation:147 com.android.server.wm.WindowManagerService.relayoutWindowInner:112 com.android.server.wm.WindowManagerService.relayoutWindow:6 com.android.server.wm.Session.relayout:27 android.view.IWindowSession$Stub.onTransact:861 com.android.server.wm.Session.onTransact:1 android.os.Binder.execTransactInternal:1536 
+12-10 01:54:30.434 E/AppIconSolution( 4211): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:54:30.444 E/AppIconSolution( 2072): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:54:30.448 E/ActivityThread( 4211): Failed to find provider info for com.samsung.android.systemui.edgelighting.plus.provider
+12-10 01:54:30.474 E/AppIconSolution( 2072): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:54:30.520 E/View    ( 4211): This model doesn't support window blur!
+12-10 01:54:30.788 E/WindowManager( 1479): win=Window{68afc31 u0 com.example.homepageproject/com.example.homepageproject.auth.LoginActivity} destroySurfaces: appStopped=true cleanupOnResume=false win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.ActivityRecord.destroySurfaces:25 com.android.server.wm.ActivityRecord.activityStopped:204 com.android.server.wm.ActivityClientController.activityStopped:95 android.app.IActivityClientController$Stub.onTransact:722 com.android.server.wm.ActivityClientController.onTransact:1 android.os.Binder.execTransactInternal:1541 android.os.Binder.execTransact:1480 
+12-10 01:54:30.814 E/NotifyService( 5395): notificationTitle:Data warning
+12-10 01:54:30.814 E/NotifyService( 5395): notificationText:You've used 2.99 GB of data
+12-10 01:54:30.814 E/NotifyService( 5395): τè╢µÇüµáÅµö╢σê░µ╢êµü»µÿ» --ID :34--σåàσ«╣∩╝ÜData warning:You've used 2.99 GB of data--σîàσÉì∩╝Üandroid
+12-10 01:54:30.928 E/Codec2-ComponentInterface( 1310): We have a failed config
+12-10 01:54:31.322 E/SamsungAccount(30455): [FamilyGroupUtil] getCountryCodeListWithRegionMcc - no country code with region mcc
+12-10 01:54:31.334 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - Surface(name=d2b10f4 InputMethod)/@0x520d292 - animation-leash of insets_animation#12520
+12-10 01:54:32.573 E/NativeCustomFrequencyManager( 1107): [NativeCFMS] BpCustomFrequencyManager::release()
+12-10 01:54:33.031 E/SurfaceFlinger( 1127): alpha changed 0.004 -> 0.000 - Surface(name=643f37f Toast)/@0x4a33013 - animation-leash of window_animation#12528
+12-10 01:54:33.123 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:33.123 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:33.123 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:33.124 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:33.124 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:33.124 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:33.124 E/NativeCustomFrequencyManager( 1107): [NativeCFMS] BpCustomFrequencyManager::acquire()
+12-10 01:54:33.152 E/TaskPersister( 1479): File error accessing recents directory (directory doesn't exist?).
+12-10 01:54:33.240 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:33.241 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:33.241 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:33.287 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:33.287 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:33.287 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:33.287 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:33.287 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:33.288 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:33.407 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:33.407 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:33.407 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:33.587 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:33.588 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:33.588 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:33.588 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:33.589 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:33.589 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:33.707 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:33.707 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:33.707 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:33.939 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 1 : 10000 : 0
+12-10 01:54:33.940 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:33.940 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:33.941 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:33.941 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:33.941 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:34.059 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:34.059 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:34.059 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:34.381 E/SecVibrator-HAL-AIDL-EXT( 1086): V_5_0: performPrebakedHapticPattern 51 : 10000 : 0
+12-10 01:54:34.381 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setRepeatForForceFeedbackAw]repeat: 0
+12-10 01:54:34.381 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [setForceFeedbackAmplitude]amplitude: 10000
+12-10 01:54:34.381 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [uploadForceFeedbackeffect]ioctl success ,uploaded effect with ID: 0
+12-10 01:54:34.381 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_on for timeoutMs: 1000
+12-10 01:54:34.381 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 1
+12-10 01:54:34.482 E/pageboostd( 3238): Received HALT command code 2
+12-10 01:54:34.508 E/SecVibrator-HAL-AIDL-CORE( 1086): V_2_0: Vibrator off
+12-10 01:54:34.508 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: do_off
+12-10 01:54:34.508 E/SecVibrator-HAL-AIDL-CORE( 1086): HW_API: [triggerForceFeedbackVibration]on: 0
+12-10 01:54:34.545 E/AppIconSolution( 1479): Using cached contents available for com.ticothemes.cutebear.appiconpack
+12-10 01:54:34.563 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - ActivityRecord{1aad01f u0 com.example.homepageproject/.MainActivity t26397}#12529
+12-10 01:54:34.563 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - DimTransitionLayer for Surface(name=ActivityRecord{1aad01f u0 com.example.homepageproject/.MainActivity t26397})/@0x921a08d#12540
+12-10 01:54:34.563 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - ActivityRecord{1aad01f u0 com.example.homepageproject/.MainActivity t26397}#12529
+12-10 01:54:34.563 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.000 - DimTransitionLayer for Surface(name=ActivityRecord{1aad01f u0 com.example.homepageproject/.MainActivity t26397})/@0x921a08d#12540
+12-10 01:54:34.596 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.020 - DimTransitionLayer for Surface(name=ActivityRecord{1aad01f u0 com.example.homepageproject/.MainActivity t26397})/@0x921a08d#12540
+12-10 01:54:34.679 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Dim Layer for - Display 0 name="Built-in Screen"#12548
+12-10 01:54:34.712 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.021 - Dim Layer for - Display 0 name="Built-in Screen"#12548
+12-10 01:54:34.791 E/pageboostd( 3238): Received HALT command code 2
+12-10 01:54:34.854 E/WindowManager( 1479): win=Window{d2b10f4 u0 InputMethod} destroySurfaces: appStopped=true cleanupOnResume=false win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.WindowManagerService.tryStartExitingAnimation:147 com.android.server.wm.WindowManagerService.relayoutWindowInner:112 com.android.server.wm.WindowManagerService.relayoutWindow:6 com.android.server.wm.Session.relayout:27 android.view.IWindowSession$Stub.onTransact:861 com.android.server.wm.Session.onTransact:1 android.os.Binder.execTransactInternal:1536 
+12-10 01:54:35.162 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Surface(name=d2b10f4 InputMethod)/@0x520d292 - animation-leash of insets_animation#12555
+12-10 01:54:35.628 E/SurfaceFlinger( 1127): alpha changed 0.001 -> 0.000 - Dim Layer for - Display 0 name="Built-in Screen"#12548
+12-10 01:54:35.645 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.519 - Dim Layer for - Display 0 name="Built-in Screen"#12548
+12-10 01:54:35.969 E/pageboostd( 3238): Received HALT command code 2
+12-10 01:54:37.215 E/NotifyService( 5395): notificationTitle:Data warning
+12-10 01:54:37.215 E/NotifyService( 5395): notificationText:You've used 2.99 GB of data
+12-10 01:54:37.215 E/NotifyService( 5395): τè╢µÇüµáÅµö╢σê░µ╢êµü»µÿ» --ID :34--σåàσ«╣∩╝ÜData warning:You've used 2.99 GB of data--σîàσÉì∩╝Üandroid
+12-10 01:54:37.286 E/HBD     ( 7274): h activeNetwork is null 
+12-10 01:54:37.549 E/audio_route( 1090): unable to find path 'set-ach-haptic-playback'
+12-10 01:54:37.563 E/NativeCustomFrequencyManager( 1107): [NativeCFMS] BpCustomFrequencyManager::release()
+12-10 01:54:37.990 E/TaskPersister( 1479): File error accessing recents directory (directory doesn't exist?).
+12-10 01:54:38.683 E/pageboostd( 3238): Received HALT command code 2
+12-10 01:54:38.772 E/GoogleApiManager( 5721): Failed to get service from broker. 
+12-10 01:54:38.772 E/GoogleApiManager( 5721): java.lang.SecurityException: Unknown calling package name 'com.google.android.gms'.
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3257)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at android.os.Parcel.createException(Parcel.java:3241)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at android.os.Parcel.readException(Parcel.java:3224)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at android.os.Parcel.readException(Parcel.java:3166)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at com.google.android.gms.common.internal.BaseGmsClient.q(:com.google.android.gms.policy_maps_core_dynamite@264320701@264320700025.1002406940.1002406940:197)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at m140.crb.run(:com.google.android.gms.policy_maps_core_dynamite@264320701@264320700025.1002406940.1002406940:41)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at android.os.Handler.handleCallback(Handler.java:959)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at android.os.Looper.loopOnce(Looper.java:257)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at android.os.Looper.loop(Looper.java:342)
+12-10 01:54:38.772 E/GoogleApiManager( 5721): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-10 01:54:38.795 E/TransactionExecutor( 5721): Failed to execute the transaction: tId:-1513304822 ClientTransaction{
+12-10 01:54:38.795 E/TransactionExecutor( 5721): tId:-1513304822   transactionItems=[
+12-10 01:54:38.795 E/TransactionExecutor( 5721): tId:-1513304822     LaunchActivityItem{activityToken=android.os.BinderProxy@56b70d3,intent=Intent { cmp=com.example.homepageproject/.LocationActivity },ident=185399989,info=ActivityInfo{c51fe8c com.example.homepageproject.LocationActivity},curConfig={1.0 510mcc10mnc [en_GB] ldltr sw384dp w384dp h832dp 450dpi nrml long hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 mStageConfig=undefined mPopOver=off mCompatSandboxScale=-1.0} s.2379 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 themeSeq=0},overrideConfig={1.0 510mcc10mnc [en_GB] ldltr sw384dp w384dp h832dp 450dpi nrml long hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2340) mAppBounds=Rect(0, 0 - 1080, 2340) mMaxBounds=Rect(0, 0 - 1080, 2340) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 mStageConfig=undefined mPopOver=off mCompatSandboxScale=-1.0} s.2 fontWeightAdjustment=0 ff=0 bf=0 bts=0 cst=1.0 nightDim=0 themeSeq=0},deviceId=0,referrer=com.example.homepageproject,procState=2,state=null,persistentState=null,pendingResults=null,pendingNewIntents=null,sceneTransitionInfo=null,profilerInfo=null,assistToken=android.os.BinderProxy@6276519,shareableActivityToken=android.os.BinderProxy@9e9d9de,activityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2340), taskFragmentBounds=Rect(0, 0 - 1080, 2340)}}
+12-10 01:54:38.795 E/TransactionExecutor( 5721): tId:-1513304822     ResumeActivityItem{mActivityToken=android.os.BinderProxy@56b70d3,procState=-1,updateProcState=false,isForward=true,shouldSendCompatFakeFocus=false}
+12-10 01:54:38.795 E/TransactionExecutor( 5721): tId:-1513304822     Target activity: com.example.homepageproject.LocationActivity
+12-10 01:54:38.795 E/TransactionExecutor( 5721): tId:-1513304822   ]
+12-10 01:54:38.795 E/TransactionExecutor( 5721): tId:-1513304822 }
+--------- beginning of crash
+12-10 01:54:38.799 E/AndroidRuntime( 5721): FATAL EXCEPTION: main
+12-10 01:54:38.799 E/AndroidRuntime( 5721): Process: com.example.homepageproject, PID: 5721
+12-10 01:54:38.799 E/AndroidRuntime( 5721): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.example.homepageproject/com.example.homepageproject.LocationActivity}: android.view.InflateException: Binary XML file line #43 in com.example.homepageproject:layout/activity_location: Binary XML file line #43 in com.example.homepageproject:layout/activity_location: Error inflating class fragment
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4454)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4665)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2895)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.os.Looper.loopOnce(Looper.java:257)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.os.Looper.loop(Looper.java:342)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.ActivityThread.main(ActivityThread.java:9614)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at java.lang.reflect.Method.invoke(Native Method)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:619)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): Caused by: android.view.InflateException: Binary XML file line #43 in com.example.homepageproject:layout/activity_location: Binary XML file line #43 in com.example.homepageproject:layout/activity_location: Error inflating class fragment
+12-10 01:54:38.799 E/AndroidRuntime( 5721): Caused by: android.view.InflateException: Binary XML file line #43 in com.example.homepageproject:layout/activity_location: Error inflating class fragment
+12-10 01:54:38.799 E/AndroidRuntime( 5721): Caused by: java.lang.IllegalStateException: API key not found.  Check that <meta-data android:name="com.google.android.geo.API_KEY" android:value="your API key"/> is in the <application> element of AndroidManifest.xml
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.maps.api.android.lib6.common.h.b(:com.google.android.gms.policy_maps_core_dynamite@264320701@264320700025.1002406940.1002406940:116)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.maps.internal.CreatorImpl.c(:com.google.android.gms.policy_maps_core_dynamite@264320701@264320700025.1002406940.1002406940:854)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.maps.internal.CreatorImpl.newMapFragmentDelegate(:com.google.android.gms.policy_maps_core_dynamite@264320701@264320700025.1002406940.1002406940:23)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.maps.internal.k.br(:com.google.android.gms.policy_maps_core_dynamite@264320701@264320700025.1002406940.1002406940:407)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at m140.bbl.onTransact(:com.google.android.gms.policy_maps_core_dynamite@264320701@264320700025.1002406940.1002406940:21)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.os.Binder.transact(Binder.java:1381)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.internal.maps.zza.zzJ(com.google.android.gms:play-services-maps@@18.2.0:2)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.maps.internal.zze.zzf(com.google.android.gms:play-services-maps@@18.2.0:3)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.maps.zzaw.zzc(com.google.android.gms:play-services-maps@@18.2.0:4)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.maps.zzaw.createDelegate(com.google.android.gms:play-services-maps@@18.2.0:1)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.dynamic.DeferredLifecycleHelper.zaf(com.google.android.gms:play-services-base@@18.0.1:6)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.dynamic.DeferredLifecycleHelper.onInflate(com.google.android.gms:play-services-base@@18.0.1:1)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.google.android.gms.maps.SupportMapFragment.onInflate(com.google.android.gms:play-services-maps@@18.2.0:9)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at androidx.fragment.app.Fragment.onInflate(Fragment.java:1829)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at androidx.fragment.app.FragmentLayoutInflaterFactory.onCreateView(FragmentLayoutInflaterFactory.java:104)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at androidx.fragment.app.FragmentController.onCreateView(FragmentController.java:136)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at androidx.fragment.app.FragmentActivity.dispatchFragmentsOnCreateView(FragmentActivity.java:248)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at androidx.fragment.app.FragmentActivity.onCreateView(FragmentActivity.java:227)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.tryCreateView(LayoutInflater.java:973)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:901)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:865)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1027)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:988)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1030)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:988)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1030)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:988)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:576)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:468)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.view.LayoutInflater.inflate(LayoutInflater.java:419)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at androidx.appcompat.app.AppCompatDelegateImpl.setContentView(AppCompatDelegateImpl.java:701)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at androidx.appcompat.app.AppCompatActivity.setContentView(AppCompatActivity.java:190)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.example.homepageproject.LocationActivity.onCreate(LocationActivity.kt:26)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.Activity.performCreate(Activity.java:9363)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.Activity.performCreate(Activity.java:9332)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1532)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4436)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4665)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2895)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.os.Looper.loopOnce(Looper.java:257)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.os.Looper.loop(Looper.java:342)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at android.app.ActivityThread.main(ActivityThread.java:9614)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at java.lang.reflect.Method.invoke(Native Method)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:619)
+12-10 01:54:38.799 E/AndroidRuntime( 5721): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)
+12-10 01:54:38.854 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 5778, err = -1
+12-10 01:54:38.854 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 5779, err = -1
+12-10 01:54:38.854 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 5721, err = -1
+12-10 01:54:38.854 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 5766, err = -1
+12-10 01:54:38.854 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 5778, err = -1
+12-10 01:54:38.854 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 5779, err = -1
+12-10 01:54:38.854 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 5721, err = -1
+12-10 01:54:38.854 E/HYPER-HAL( 1057): [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 5766, err = -1
+12-10 01:54:38.923 E/SecTileUtils(16020): Package name: com.google.android.verifier is not allow listed.
+12-10 01:54:39.023 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Task=26353#3115
+12-10 01:54:39.024 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - DimTransitionLayer for Surface(name=Task=26353)/@0x52bc4d9#12563
+12-10 01:54:39.024 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 1.000 - Task=26353#3115
+12-10 01:54:39.024 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.000 - DimTransitionLayer for Surface(name=Task=26353)/@0x52bc4d9#12563
+12-10 01:54:39.056 E/SurfaceFlinger( 1127): alpha changed 0.000 -> 0.019 - DimTransitionLayer for Surface(name=Task=26353)/@0x52bc4d9#12563
+12-10 01:54:39.090 E/SurfaceFlinger( 1127): alpha changed 1.000 -> 0.000 - Surface(name=d2b10f4 InputMethod)/@0x520d292 - animation-leash of insets_animation#12564
+12-10 01:54:39.146 E/AtomicFile( 7274): Failed to rename /data/user_de/0/com.samsung.android.honeyboard/files/selected.json.new to /data/user_de/0/com.samsung.android.honeyboard/files/selected.json
+12-10 01:54:39.154 E/AtomicFile( 7274): Failed to rename /data/user_de/0/com.samsung.android.honeyboard/files/selected.json.new to /data/user_de/0/com.samsung.android.honeyboard/files/selected.json
+12-10 01:54:39.500 E/IPCThreadState( 1479): Binder transaction failure. id: 18066965, BR_*: 29189, error: -22 (Invalid argument)
+12-10 01:54:39.542 E/BpTransactionCompletedListener( 1127): Failed to transact (-32)
+12-10 01:54:40.348 E/HBD     ( 7274): h activeNetwork is null 
+12-10 01:54:42.690 E/TaskPersister( 1479): File error accessing recents directory (directory doesn't exist?).
+12-10 01:54:43.401 E/HBD     ( 7274): h activeNetwork is null 
+12-10 01:54:43.490 E/NotifyService( 5395): notificationTitle:Data warning
+12-10 01:54:43.490 E/NotifyService( 5395): notificationText:You've used 2.99 GB of data
+12-10 01:54:43.490 E/NotifyService( 5395): τè╢µÇüµáÅµö╢σê░µ╢êµü»µÿ» --ID :34--σåàσ«╣∩╝ÜData warning:You've used 2.99 GB of data--σîàσÉì∩╝Üandroid
+12-10 01:54:46.395 E/HBD     ( 7274): h activeNetwork is null 

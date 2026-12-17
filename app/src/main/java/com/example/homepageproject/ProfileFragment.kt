@@ -13,6 +13,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import com.example.homepageproject.auth.LoginActivity
 
 class ProfileFragment : Fragment() {
 
@@ -69,22 +70,12 @@ class ProfileFragment : Fragment() {
             startActivity(Intent(requireContext(), LocationActivity::class.java))
         }
 
-        BottomNavHelper.setup(
-            requireActivity(),
-            view,
-            BottomNavHelper.Tab.PROFILE
-        )
-
         btnLogout.setOnClickListener {
             val prefs = requireContext().getSharedPreferences("karflex_prefs", Context.MODE_PRIVATE)
             prefs.edit().clear().apply()
-            val loginClass = try {
-                Class.forName("com.example.karflex.LoginActivity")
-            } catch (_: ClassNotFoundException) {
-                MainActivity::class.java
+            val intent = Intent(requireContext(), LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             }
-            val intent = Intent(requireContext(), loginClass)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
         }
     }
@@ -105,21 +96,27 @@ class ProfileFragment : Fragment() {
     private fun bindUserProfile() {
         val prefs = requireContext().getSharedPreferences("karflex_prefs", Context.MODE_PRIVATE)
         val userId = prefs.getInt("user_id", -1)
+        val dbUser = if (userId > 0) KarflexDatabaseHelper(requireContext()).getUserById(userId) else null
 
-        var username = prefs.getString("username", "vgvg") ?: "vgvg"
-        var phone = prefs.getString("phone", prefs.getString("phone_number", "+62 812 3456 7890"))
-            ?: "+62 812 3456 7890"
+        val (_, dbUsername, _, dbPhone) = dbUser ?: return fallbackBind(prefs)
 
-        if (userId != -1) {
-            val userRecord = runCatching {
-                KarflexDatabaseHelper(requireContext()).getUserById(userId)
-            }.getOrNull()
-            if (userRecord != null) {
-                username = userRecord.username
-                phone = userRecord.phoneNumber
-            }
+        val username = dbUsername.trim().ifEmpty {
+            prefs.getString("username", "").orEmpty().trim().ifEmpty { "User" }
+        }
+        val phone = dbPhone.trim().ifEmpty {
+            prefs.getString("phone", prefs.getString("phone_number", "")).orEmpty().trim().ifEmpty { "-" }
         }
 
+        applyUserToViews(username, phone)
+    }
+
+    private fun fallbackBind(prefs: android.content.SharedPreferences) {
+        val username = prefs.getString("username", "").orEmpty().trim().ifEmpty { "User" }
+        val phone = prefs.getString("phone", prefs.getString("phone_number", "")).orEmpty().trim().ifEmpty { "-" }
+        applyUserToViews(username, phone)
+    }
+
+    private fun applyUserToViews(username: String, phone: String) {
         val firstName = username.trim().split(" ").firstOrNull().orEmpty().ifEmpty { username }
         val initials = username.trim()
             .split(" ")
@@ -127,7 +124,7 @@ class ProfileFragment : Fragment() {
             .map { it.first().uppercaseChar() }
             .take(2)
             .joinToString("")
-            .ifEmpty { "V" }
+            .ifEmpty { "U" }
 
         tvProfileGreeting.text = "Hey, $firstName."
         tvProfileInitials.text = initials

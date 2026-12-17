@@ -5,11 +5,13 @@ import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.homepageproject.KarflexDatabaseHelper
+import com.bumptech.glide.load.model.GlideUrl
+import com.bumptech.glide.load.model.LazyHeaders
 import com.example.homepageproject.R
 import com.example.homepageproject.model.Rental
 import java.text.NumberFormat
@@ -17,55 +19,92 @@ import java.util.Locale
 
 class RentalAdapter(
     private val context: Context,
-    private var rentalList: List<Rental>
+    private var rentalList: List<Rental>,
+    private val onUpdateClick: (Rental) -> Unit = {},
+    private val onCancelClick: (Rental) -> Unit = {}
 ) : RecyclerView.Adapter<RentalAdapter.RentalViewHolder>() {
-
-    private val dbHelper = KarflexDatabaseHelper(context)
 
     class RentalViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val ivRentalVehicle: ImageView = itemView.findViewById(R.id.ivRentalVehicle)
         val tvRentalVehicleName: TextView = itemView.findViewById(R.id.tvRentalVehicleName)
-        val tvRentalStatus: TextView = itemView.findViewById(R.id.tvRentalStatus)
-        val tvRentalDate: TextView = itemView.findViewById(R.id.tvRentalDate)
-        val tvRentalTotalPrice: TextView = itemView.findViewById(R.id.tvRentalTotalPrice)
+        val tvRentalBrand: TextView? = itemView.findViewById(R.id.tvRentalBrand)
+        val tvRentalStatus: TextView? = itemView.findViewById(R.id.tvRentalStatus)
+        val tvRentalDate: TextView? = itemView.findViewById(R.id.tvRentalDate)
+        val tvRentalDuration: TextView? = itemView.findViewById(R.id.tvRentalDuration)
+        val btnUpdateDuration: Button = itemView.findViewById(R.id.btnUpdateDuration)
+        val btnCancelRental: Button = itemView.findViewById(R.id.btnCancelRental)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RentalViewHolder {
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_rental, parent, false)
+            .inflate(R.layout.item_my_rental, parent, false)
         return RentalViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: RentalViewHolder, position: Int) {
         val rental = rentalList[position]
 
-        holder.tvRentalVehicleName.text = "${rental.brand} ${rental.vehicleName}"
-        holder.tvRentalDate.text = "${rental.rentalDate} (${rental.durationDays} Days)"
-
+        val dayLabel = if (rental.durationDays == 1) "1 Day" else "${rental.durationDays} Days"
         val formattedPrice = NumberFormat.getNumberInstance(Locale("in", "ID"))
             .format(rental.totalPrice)
-        holder.tvRentalTotalPrice.text = "Total: Rp $formattedPrice"
 
-        holder.tvRentalStatus.text = rental.status
-        if (rental.status.equals("Active", ignoreCase = true)) {
-            holder.tvRentalStatus.setBackgroundColor(Color.parseColor("#E8F5E9"))
-            holder.tvRentalStatus.setTextColor(Color.parseColor("#2E7D32"))
+        holder.tvRentalBrand?.text = rental.brand
+        holder.tvRentalVehicleName.text = rental.vehicleName
+        holder.tvRentalDate?.text = rental.rentalDate
+        holder.tvRentalDuration?.text = if (rental.totalPrice > 0) {
+            "$dayLabel • Rp $formattedPrice"
         } else {
-            holder.tvRentalStatus.setBackgroundColor(Color.parseColor("#EFECE9"))
-            holder.tvRentalStatus.setTextColor(Color.parseColor("#5C534E"))
+            dayLabel
         }
 
-        val imageResId = if (rental.imageUrl.isNotEmpty() && !rental.imageUrl.startsWith("http")) {
-            context.resources.getIdentifier(rental.imageUrl, "drawable", context.packageName)
-        } else {
-            0
+        holder.tvRentalStatus?.let { statusView ->
+            statusView.text = if (rental.status.equals("Active", ignoreCase = true)) {
+                "Active rental"
+            } else {
+                rental.status
+            }
+            if (rental.status.equals("Active", ignoreCase = true)) {
+                statusView.setTextColor(Color.parseColor("#781D32"))
+            } else {
+                statusView.setTextColor(Color.parseColor("#5C534E"))
+            }
+        }
+
+        val isBrio = rental.vehicleName.contains("brio", ignoreCase = true) ||
+                rental.imageUrl.contains("brio", ignoreCase = true)
+
+        val modelToLoad: Any = when {
+            isBrio -> "file:///android_asset/brio.jpg"
+            rental.imageUrl.startsWith("http", ignoreCase = true) -> {
+                GlideUrl(
+                    rental.imageUrl,
+                    LazyHeaders.Builder()
+                        .addHeader(
+                            "User-Agent",
+                            "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36"
+                        )
+                        .build()
+                )
+            }
+            rental.imageUrl.isNotEmpty() -> {
+                val resId = context.resources.getIdentifier(
+                    rental.imageUrl,
+                    "drawable",
+                    context.packageName
+                )
+                if (resId != 0) resId else android.R.drawable.ic_menu_gallery
+            }
+            else -> android.R.drawable.ic_menu_gallery
         }
 
         Glide.with(context)
-            .load(if (imageResId != 0) imageResId else rental.imageUrl.ifEmpty { android.R.drawable.ic_menu_gallery })
+            .load(modelToLoad)
             .placeholder(android.R.drawable.ic_menu_gallery)
             .error(android.R.drawable.ic_menu_gallery)
             .into(holder.ivRentalVehicle)
+
+        holder.btnUpdateDuration.setOnClickListener { onUpdateClick(rental) }
+        holder.btnCancelRental.setOnClickListener { onCancelClick(rental) }
     }
 
     override fun getItemCount(): Int = rentalList.size

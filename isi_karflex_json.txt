@@ -1,0 +1,45 @@
+﻿{
+    "value":  [
+                  {
+                      "id":  1,
+                      "model_name":  "Honda Vario 160",
+                      "type":  "Motorcycle",
+                      "brand":  "Honda",
+                      "price_per_day":  90000,
+                      "transmission":  "Automatic",
+                      "image_url":  "https://honda-motor.id/wp-content/uploads/2024/02/New-Honda-Vario-160-CBS-Active-Matte-Black.png",
+                      "description":  "A nimble scooter with excellent fuel economy, ideal for city mobility."
+                  },
+                  {
+                      "id":  2,
+                      "model_name":  "Yamaha NMAX",
+                      "type":  "Motorcycle",
+                      "brand":  "Yamaha",
+                      "price_per_day":  100000,
+                      "transmission":  "Automatic",
+                      "image_url":  "https://yamahacianjur.com/wp-content/uploads/2023/10/NMAX-STD.jpg",
+                      "description":  "A premium automatic motorcycle offering comfort for long-distance rides."
+                  },
+                  {
+                      "id":  3,
+                      "model_name":  "Toyota Avanza",
+                      "type":  "Car",
+                      "brand":  "Toyota",
+                      "price_per_day":  350000,
+                      "transmission":  "Manual",
+                      "image_url":  "https://d1g6w7sntckt92.cloudfront.net/public/images/car_gallery_images/vUYy6ktf3RYqwaQJtfpyXox5h2FhAsvfgeu01QEy.jpg",
+                      "description":  "A family MPV with 7-passenger capacity, suitable for long trips."
+                  },
+                  {
+                      "id":  4,
+                      "model_name":  "Honda Brio",
+                      "type":  "Car",
+                      "brand":  "Honda",
+                      "price_per_day":  300000,
+                      "transmission":  "Automatic",
+                      "image_url":  "https://dealermobilhondabanjarmasin.com/wp-content/uploads/2018/09/All-New-brio-Banjarmasin.png",
+                      "description":  "A nimble, fuel-efficient city car for everyday use."
+                  }
+              ],
+    "Count":  4
+}

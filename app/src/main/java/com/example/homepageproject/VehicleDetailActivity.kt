@@ -1,6 +1,7 @@
 ﻿package com.example.homepageproject
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.os.Handler
@@ -17,17 +18,20 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.graphics.toColorInt
+import java.io.IOException
+import java.net.HttpURLConnection
 import java.net.URL
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 class VehicleDetailActivity : AppCompatActivity() {
 
     private lateinit var dbHelper: KarflexDatabaseHelper
-    private val imageExecutor = Executors.newSingleThreadExecutor()
+    private val imageExecutor: ExecutorService = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
 
     private var pricePerDay: Int = 0
@@ -65,24 +69,28 @@ class VehicleDetailActivity : AppCompatActivity() {
 
         val rawVehicleId = intent.getIntExtra("vehicle_id", -1)
         val vehicle = if (rawVehicleId != -1) dbHelper.getVehicleById(rawVehicleId) else null
-        val targetVehicleId = vehicle?.vehicleId ?: if (rawVehicleId != -1) rawVehicleId else 1
+        val targetVehicleId = vehicle?.vehicleId ?: rawVehicleId
 
-        val modelName = vehicle?.modelName ?: intent.getStringExtra("model_name").orEmpty().ifEmpty { "Avanza Veloz" }
-        val brand = vehicle?.brand ?: intent.getStringExtra("brand").orEmpty().ifEmpty { "TOYOTA" }
-        val type = vehicle?.type ?: intent.getStringExtra("type").orEmpty().ifEmpty { "MPV" }
+        val modelName = vehicle?.modelName ?: intent.getStringExtra("model_name").orEmpty().ifEmpty { "Unknown Vehicle" }
+        val brand = vehicle?.brand ?: intent.getStringExtra("brand").orEmpty().ifEmpty { "KARFLEX" }
+        val type = vehicle?.type ?: intent.getStringExtra("type").orEmpty().ifEmpty { "Car" }
         val transmission = vehicle?.transmission ?: intent.getStringExtra("transmission").orEmpty().ifEmpty { "Automatic" }
-        pricePerDay = vehicle?.pricePerDay ?: intent.getIntExtra("price_per_day", 350000)
+        pricePerDay = vehicle?.pricePerDay ?: intent.getIntExtra("price_per_day", 0)
         val description = vehicle?.description ?: intent.getStringExtra("description").orEmpty().ifEmpty {
-            "Room for everyone. Ready for anything. The Toyota Avanza Veloz brings comfort, smooth handling, and plenty of space to every journey â€” from city errands to weekend escapes."
+            "Comfortable and well-maintained vehicle available through KarFlex."
         }
         val imageKey = vehicle?.image ?: intent.getStringExtra("image").orEmpty()
+        val assetImageName = intent.getStringExtra("image_name").orEmpty().ifEmpty {
+            guessAssetNameFromModel(modelName)
+        }
         val isRented = vehicle?.isRented ?: intent.getBooleanExtra("is_rented", false)
 
         val capacityText = intent.getStringExtra("capacity").orEmpty().ifEmpty {
             when (type.uppercase(Locale.US)) {
+                "MOTORCYCLE" -> "2 seats"
                 "SUV", "MPV" -> "7 seats"
-                "HATCHBACK", "SEDAN" -> "5 seats"
-                else -> "5â€“7 seats"
+                "CAR", "HATCHBACK", "SEDAN" -> "5 seats"
+                else -> "2–7 seats"
             }
         }
 
@@ -95,37 +103,40 @@ class VehicleDetailActivity : AppCompatActivity() {
         tvDescription.text = description
 
         if (isRented) {
-            tvAvailability.text = "â€¢ Unavailable"
-            tvAvailability.setTextColor("#6E656C".toColorInt())
+            tvAvailability.text = "• Rented Out"
+            tvAvailability.setTextColor("#B71C1C".toColorInt())
             tvRentedOutNotice.visibility = View.VISIBLE
+            tvRentedOutNotice.text = "This vehicle is currently rented out."
             layoutRentForm.visibility = View.GONE
+            btnRentVehicle.visibility = View.GONE
+            btnRentVehicle.isEnabled = false
         } else {
-            tvAvailability.text = "â€¢ Available"
+            tvAvailability.text = "• Available"
             tvAvailability.setTextColor("#781D32".toColorInt())
             tvRentedOutNotice.visibility = View.GONE
             layoutRentForm.visibility = View.VISIBLE
+            btnRentVehicle.visibility = View.VISIBLE
+            btnRentVehicle.isEnabled = true
         }
 
-        val defaultDrawableRes = resources.getIdentifier("avanza", "drawable", packageName).let {
-            if (it != 0) it else R.drawable.ic_vehicle_mpv
-        }
-        ivVehicle.setImageResource(defaultDrawableRes)
+        val isBrio = modelName.contains("brio", ignoreCase = true) ||
+                assetImageName.equals("brio", ignoreCase = true) ||
+                assetImageName.equals("brio.jpg", ignoreCase = true)
 
-        if (imageKey.startsWith("http", ignoreCase = true)) {
-            imageExecutor.execute {
-                val bitmap = runCatching {
-                    URL(imageKey).openStream().use { BitmapFactory.decodeStream(it) }
-                }.getOrNull()
-                if (bitmap != null) {
-                    mainHandler.post { ivVehicle.setImageBitmap(bitmap) }
-                }
+        if (isBrio) {
+            val brioBitmap = decodeAssetBitmap("brio.jpg")
+            if (brioBitmap != null) {
+                ivVehicle.setImageBitmap(brioBitmap)
+            } else {
+                ivVehicle.setImageResource(R.drawable.ic_vehicle_mpv)
             }
-        } else if (imageKey.isNotEmpty()) {
-            val cleanName = imageKey.substringBeforeLast(".").lowercase()
-            val resId = resources.getIdentifier(cleanName, "drawable", packageName)
-            if (resId != 0) {
-                ivVehicle.setImageResource(resId)
-            }
+        } else {
+            loadVehicleImageWithAssetFallback(
+                imageView = ivVehicle,
+                imageUrlOrKey = imageKey,
+                assetName = assetImageName,
+                placeholderRes = R.drawable.ic_vehicle_mpv
+            )
         }
 
         fun getCurrentDuration(): Int {
@@ -176,9 +187,15 @@ class VehicleDetailActivity : AppCompatActivity() {
         })
 
         btnRentVehicle.setOnClickListener {
+            if (isRented) {
+                Toast.makeText(this, "This vehicle is currently rented out.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             val prefs = getSharedPreferences("karflex_prefs", Context.MODE_PRIVATE)
             val userId = prefs.getInt("user_id", -1)
-            val duration = etRentalDuration.text.toString().trim().toIntOrNull() ?: 0
+            val rawDuration = etRentalDuration.text.toString().trim()
+            val duration = rawDuration.toIntOrNull()
             val startDate = intent.getStringExtra("start_date").orEmpty().ifEmpty {
                 SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
             }
@@ -191,8 +208,16 @@ class VehicleDetailActivity : AppCompatActivity() {
                 Toast.makeText(this, "Invalid vehicle data.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            if (rawDuration.isEmpty()) {
+                Toast.makeText(this, "Duration must be filled.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if (duration == null) {
+                Toast.makeText(this, "Duration must be a number.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             if (duration <= 0) {
-                Toast.makeText(this, "Duration must be at least 1 day.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Duration must be greater than 0.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -204,6 +229,99 @@ class VehicleDetailActivity : AppCompatActivity() {
                 Toast.makeText(this, "Failed to create rental.", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    private fun loadVehicleImageWithAssetFallback(
+        imageView: ImageView,
+        imageUrlOrKey: String,
+        assetName: String,
+        placeholderRes: Int
+    ) {
+        val cleanUrlOrKey = imageUrlOrKey.trim()
+        val cleanAssetName = assetName.trim().ifEmpty {
+            if (!cleanUrlOrKey.startsWith("http", ignoreCase = true)) cleanUrlOrKey else ""
+        }
+
+        val immediateAsset = if (cleanAssetName.isNotEmpty()) decodeAssetBitmap(cleanAssetName) else null
+        if (immediateAsset != null) {
+            imageView.setImageBitmap(immediateAsset)
+        } else {
+            imageView.setImageResource(placeholderRes)
+        }
+
+        if (!cleanUrlOrKey.startsWith("http", ignoreCase = true)) {
+            return
+        }
+
+        imageView.tag = cleanUrlOrKey
+        imageExecutor.execute {
+            if (imageExecutor.isShutdown) return@execute
+            val remoteBitmap = fetchUrlBitmap(cleanUrlOrKey)
+            val fallbackBitmap = remoteBitmap ?: immediateAsset ?: if (cleanAssetName.isNotEmpty()) {
+                decodeAssetBitmap(cleanAssetName)
+            } else {
+                null
+            }
+
+            mainHandler.post {
+                if (imageView.tag == cleanUrlOrKey) {
+                    if (fallbackBitmap != null) {
+                        imageView.setImageBitmap(fallbackBitmap)
+                    } else {
+                        imageView.setImageResource(placeholderRes)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun fetchUrlBitmap(urlStr: String): Bitmap? {
+        return runCatching {
+            val connection = (URL(urlStr).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 5000
+                readTimeout = 5000
+                setRequestProperty("User-Agent", "Mozilla/5.0")
+                instanceFollowRedirects = true
+            }
+            connection.inputStream.use { stream ->
+                BitmapFactory.decodeStream(stream)
+            }
+        }.getOrNull()
+    }
+
+    private fun decodeAssetBitmap(name: String): Bitmap? {
+        val candidates = buildList {
+            add(name)
+            if (!name.contains('/')) {
+                add("vehicles/$name")
+            }
+            if (!name.substringAfterLast('/', name).contains('.')) {
+                for (ext in listOf(".jpg", ".jpeg", ".png", ".webp")) {
+                    add("$name$ext")
+                    if (!name.contains('/')) {
+                        add("vehicles/$name$ext")
+                    }
+                }
+            }
+        }
+
+        for (path in candidates.distinct()) {
+            try {
+                assets.open(path).use { stream ->
+                    val bmp = BitmapFactory.decodeStream(stream)
+                    if (bmp != null) return bmp
+                }
+            } catch (_: IOException) {
+            }
+        }
+        return null
+    }
+
+    private fun guessAssetNameFromModel(modelName: String): String {
+        return modelName.trim()
+            .lowercase(Locale.US)
+            .replace(Regex("[^a-z0-9]+"), "_")
+            .trim('_')
     }
 
     override fun onDestroy() {
